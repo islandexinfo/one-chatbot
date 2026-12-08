@@ -393,7 +393,9 @@
     '.btn::after{content:"";position:absolute;right:34px;bottom:-11px;border-style:solid;border-width:12px 0 0 14px;border-color:' + T + ' transparent transparent transparent}' +
     '.btn:hover{transform:translateY(-2px)}' +
     '.btn .av{width:52px;height:52px;border:3px solid #fff}' +
-    '.btn b{font-size:17px;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.18)}' +
+    '.bt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;text-shadow:0 1px 2px rgba(0,0,0,.18)}' +
+    '.bt b{font-size:17px;font-weight:700}' +
+    '.bt small{font-size:11.5px;font-weight:400;letter-spacing:.03em;margin-top:1px}' +
     '.btn.hide{display:none}' +
     'button:focus-visible{outline:3px solid ' + B + ';outline-offset:2px}' +
     /* ウィンドウ */
@@ -445,7 +447,7 @@
     '.lx{position:absolute;top:10px;right:10px;background:none;border:0;font-size:26px;color:#6b5d55;cursor:pointer;width:44px;height:44px}' +
     '.win{position:fixed}' +
     '.body{position:relative;flex:1;display:flex;flex-direction:column;min-height:0}' +
-    '@media(max-width:520px){.win{right:0;bottom:0;width:100%;height:100%;border-radius:0}.btn{right:12px;bottom:16px;height:58px;padding:0 16px 0 6px}.btn .av{width:46px;height:46px}.btn b{font-size:15px}}' +
+    '@media(max-width:520px){.win{right:0;bottom:0;width:100%;height:100%;border-radius:0}.btn{right:12px;bottom:16px;height:58px;padding:0 16px 0 6px}.btn .av{width:46px;height:46px}.bt b{font-size:15px}.bt small{font-size:11px}}' +
     /* タブレット用（全画面・大きい文字） */
     '.tab .win{inset:0;width:100%;height:100%;border-radius:0;box-shadow:none}' +
     '.tab .hd{padding:16px 24px}' +
@@ -467,7 +469,7 @@
   }
 
   root.innerHTML = '<style>' + css + '</style><div class="wrap' + (TAB ? ' tab' : '') + '">' +
-    (TAB ? '' : '<button class="btn" type="button">' + avHtml() + '<b class="bl"></b></button>') +
+    (TAB ? '' : '<button class="btn" type="button">' + avHtml() + '<span class="bt"><b class="bl"></b><small class="bs"></small></span></button>') +
     '<div class="win" role="dialog">' +
     '<div class="hd">' + avHtml() + '<div class="tt"><span class="t1"></span><small class="t2"></small></div>' +
     '<button class="ib lbtn" type="button"></button>' +
@@ -484,7 +486,12 @@
   var started = false, lastWho = '', gen = 0;
 
   function applyText() {
-    if (btn) { btn.setAttribute('aria-label', U('launcher')); $('.bl').textContent = U('launcher'); }
+    if (btn) {
+      var langNames = LANGS.filter(function (l) { return l.ready; }).map(function (l) { return l.label; }).join('・');
+      btn.setAttribute('aria-label', U('launcher') + '（' + langNames + '）');
+      $('.bl').textContent = U('launcher');
+      $('.bs').textContent = langNames;
+    }
     win.setAttribute('aria-label', U('title'));
     $('.t1').textContent = U('title');
     $('.t2').textContent = U('staff') + ' ' + U('name');
@@ -754,6 +761,6 @@
   /* デモページ用 */
   window.ONEChatbot = {
     open: function () { toggle(true); }, data: QA, cats: CAT_IDS, ui: UI, langs: LANGS,
-    search: function (t, l) { return search(t, l || L); }, setLang: setLang, mode: MODE
+    search: function (t, l) { return search(t, l || L); }, setLang: setLang, mode: MODE, fill: fill
   };
 })();

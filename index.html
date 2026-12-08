@@ -62,7 +62,7 @@ tr.cat td{background:var(--pale);font-weight:700;color:var(--brown)}
   document.getElementById('tb').innerHTML = B.cats.map(c =>
     `<tr class="cat"><td colspan="4">${esc(B.ui.ja.cats[c])} / ${esc(B.ui.en.cats[c])}</td></tr>` +
     B.data.filter(x => x.cat === c).map(x =>
-      `<tr><td data-l="質問">${esc(x.q.ja)}<br><span style="color:var(--sub)">${esc(x.q.en)}</span><br><small style="color:var(--sub)">${x.top ? '最初にボタンで表示' : '「ほかの質問を見る」・入力欄で表示'}</small></td><td class="a" data-l="回答">${esc(x.a.ja)}</td><td data-l="確認">${x.chk ? '<span class="legend">要確認</span>' : ''}</td><td class="k" data-l="反応する言葉">${esc(x.kw.ja.join('、'))}</td></tr>`
+      `<tr><td data-l="質問">${esc(x.q.ja)}<br><span style="color:var(--sub)">${esc(x.q.en)}</span><br><small style="color:var(--sub)">${x.top ? '最初にボタンで表示' : '「ほかの質問を見る」・入力欄で表示'}</small></td><td class="a" data-l="回答">${esc(B.fill(x.a.ja))}</td><td data-l="確認">${x.chk ? '<span class="legend">要確認</span>' : ''}</td><td class="k" data-l="反応する言葉">${esc(x.kw.ja.join('、'))}</td></tr>`
     ).join('')
   ).join('');
   document.getElementById('openBtn').addEventListener('click', () => B.open());
