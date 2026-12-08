@@ -23,12 +23,14 @@
     ink: '#333333'
   };
 
-  /* ===== 表示する言語（ready:false は「準備中」） ===== */
+  /* ===== 表示する言語
+     ready:true の言語だけが画面に出ます。繁体字・韓国語は翻訳を入れてから true にしてください。
+     welcome はタブレットの言語選択画面に並べるあいさつです。 ===== */
   var LANGS = [
-    { id: 'ja', label: '日本語', ready: true },
-    { id: 'en', label: 'English', ready: true },
-    { id: 'zh', label: '繁體中文', ready: false },
-    { id: 'ko', label: '한국어', ready: false }
+    { id: 'ja', label: '日本語', welcome: 'ようこそ', choose: 'ご利用の言語を選んでください', ready: true },
+    { id: 'en', label: 'English', welcome: 'Welcome', choose: 'Please choose your language', ready: true },
+    { id: 'zh', label: '繁體中文', welcome: '歡迎', choose: '請選擇語言', ready: false },
+    { id: 'ko', label: '한국어', welcome: '환영합니다', choose: '언어를 선택해 주세요', ready: false }
   ];
 
   /* ===== 決まり文句 ===== */
@@ -512,22 +514,17 @@
     inp.placeholder = U('placeholder');
     inp.setAttribute('aria-label', U('placeholder'));
     $('.send').textContent = U('send');
-    $('.lh').textContent = TAB ? 'ようこそ / Welcome / 歡迎 / 환영합니다' : U('welcome');
-    $('.lp').textContent = TAB ? 'ご利用の言語を選んでください\nPlease choose your language' : U('chooseLang');
+    var ready = LANGS.filter(function (l) { return l.ready; });
+    $('.lh').textContent = TAB ? ready.map(function (l) { return l.welcome; }).join(' / ') : U('welcome');
+    $('.lp').textContent = TAB ? ready.map(function (l) { return l.choose; }).join('\n') : U('chooseLang');
     $('.lp').style.whiteSpace = 'pre-line';
     var grid = $('.lgrid');
     grid.innerHTML = '';
-    LANGS.forEach(function (l) {
+    ready.forEach(function (l) {
       var b = document.createElement('button');
       b.type = 'button';
       b.className = 'lb' + (l.id === L && !TAB ? ' cur' : '');
       b.textContent = l.label;
-      if (!l.ready) {
-        b.disabled = true;
-        var s = document.createElement('small');
-        s.textContent = '準備中 / Coming soon';
-        b.appendChild(s);
-      }
       b.onclick = function () { setLang(l.id); };
       grid.appendChild(b);
     });
