@@ -34,7 +34,7 @@
   /* ===== 決まり文句 ===== */
   var UI = {
     ja: {
-      title: 'ONE宮古島 チャット相談', staff: 'スタッフ', name: 'ちはる',
+      title: 'ONE宮古島', sub: 'チャット相談｜ちはる', staff: 'スタッフ', name: 'ちはる',
       launcher: 'チャットで相談', placeholder: '質問を入力（例：駐車場）', send: '送信', close: '閉じる',
       lang: '言語', home: '最初に戻る',
       welcome: 'ようこそ', chooseLang: 'ご利用の言語を選んでください', soon: '準備中',
@@ -50,7 +50,7 @@
       cats: { yoyaku: '予約・料金', 'in': 'チェックイン・館内ルール', room: 'お部屋・設備', acc: 'アクセス・駐車場', osusume: '周辺・おすすめ' }
     },
     en: {
-      title: 'ONE Miyakojima Chat', staff: 'Staff', name: 'Chiharu',
+      title: 'ONE Miyakojima', sub: 'Chat | Staff Chiharu', staff: 'Staff', name: 'Chiharu',
       launcher: 'Chat with us', placeholder: 'Type a question (e.g. parking)', send: 'Send', close: 'Close',
       lang: 'Language', home: 'Start over',
       welcome: 'Welcome', chooseLang: 'Please choose your language', soon: 'Coming soon',
@@ -395,17 +395,20 @@
     '.btn .av{width:52px;height:52px;border:3px solid #fff}' +
     '.bt{display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;text-shadow:0 1px 2px rgba(0,0,0,.18)}' +
     '.bt b{font-size:17px;font-weight:700}' +
-    '.bt small{font-size:11.5px;font-weight:400;letter-spacing:.03em;margin-top:1px}' +
+    '.bt small{font-size:11.5px;font-weight:400;letter-spacing:.03em;margin-top:2px;display:flex;align-items:center;gap:4px}' +
+    '.gl{width:13px;height:13px;flex:none}.cv{width:12px;height:12px;flex:none}' +
     '.btn.hide{display:none}' +
     'button:focus-visible{outline:3px solid ' + B + ';outline-offset:2px}' +
     /* ウィンドウ */
     '.win{position:fixed;right:20px;bottom:24px;z-index:2147483001;width:370px;height:min(620px,calc(100vh - 48px));background:#fdf9f3;border-radius:16px;box-shadow:0 12px 40px rgba(48,34,34,.28);display:none;flex-direction:column;overflow:hidden}' +
     '.win.open{display:flex}' +
     '.hd{background:' + T + ';color:#fff;padding:12px 14px;display:flex;align-items:center;gap:10px}' +
-    '.hd .tt{font-size:15.5px;flex:1;font-weight:700;line-height:1.3}' +
-    '.hd small{display:block;font-size:11.5px;font-weight:400}' +
+    '.hd .tt{font-size:16px;flex:1;font-weight:700;line-height:1.3;min-width:0}' +
+    '.hd .tt span,.hd small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+    '.hd small{font-size:11.5px;font-weight:400;opacity:.95}' +
     '.hd .av{width:42px;height:42px}' +
-    '.ib{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:64px;padding:0 12px;height:34px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap}' +
+    '.ib{background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:64px;padding:0 10px;height:34px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:4px;flex:none}' +
+    '.ib .gl{width:15px;height:15px}' +
     '.ib:hover{background:rgba(255,255,255,.3)}' +
     '.ib:focus-visible,.x:focus-visible{outline:3px solid #fff;outline-offset:1px}' +
     '.x{background:none;border:0;color:#fff;font-size:26px;line-height:1;cursor:pointer;width:40px;height:40px;margin:-8px -6px -8px 0}' +
@@ -451,7 +454,7 @@
     /* タブレット用（全画面・大きい文字） */
     '.tab .win{inset:0;width:100%;height:100%;border-radius:0;box-shadow:none}' +
     '.tab .hd{padding:16px 24px}' +
-    '.tab .hd .tt{font-size:20px}.tab .hd small{font-size:13.5px}.tab .hd .av{width:52px;height:52px}' +
+    '.tab .hd .tt{font-size:21px}.tab .hd small{font-size:13.5px}.tab .hd .av{width:52px;height:52px}' +
     '.tab .ib{height:42px;font-size:15px;padding:0 16px}' +
     '.tab .log{padding:22px max(24px,calc((100% - 860px)/2));gap:14px}' +
     '.tab .m{font-size:18px;padding:14px 18px}.tab .nm{font-size:13.5px}' +
@@ -462,6 +465,9 @@
     '.tab .in{font-size:18px;padding:14px 16px}.tab .send{font-size:17px;padding:0 26px;min-height:54px}' +
     '.tab .lang .av{width:130px;height:130px}.tab .lang h2{font-size:32px}.tab .lang p{font-size:17px}' +
     '.tab .lgrid{max-width:560px;gap:14px}.tab .lb{font-size:22px;min-height:84px}';
+
+  var GLOBE = '<svg class="gl" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>';
+  var CHEV = '<svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
 
   function avHtml() {
     var safe = String(CONF.avatar).replace(/["<>]/g, '');
@@ -487,15 +493,21 @@
 
   function applyText() {
     if (btn) {
-      var langNames = LANGS.filter(function (l) { return l.ready; }).map(function (l) { return l.label; }).join('・');
-      btn.setAttribute('aria-label', U('launcher') + '（' + langNames + '）');
+      /* 今の言語以外で使える言語を、その言語の文字で並べる（例：日本語の画面なら「English OK」） */
+      var others = LANGS.filter(function (l) { return l.ready && l.id !== L; }).map(function (l) { return l.label; });
+      var hint = others.length === 1 ? others[0] + ' OK' : others.join('・');
+      btn.setAttribute('aria-label', U('launcher') + ' (' + hint + ')');
       $('.bl').textContent = U('launcher');
-      $('.bs').textContent = langNames;
+      $('.bs').innerHTML = GLOBE + '<span></span>';
+      $('.bs span').textContent = hint;
     }
     win.setAttribute('aria-label', U('title'));
     $('.t1').textContent = U('title');
-    $('.t2').textContent = U('staff') + ' ' + U('name');
-    $('.lbtn').textContent = '🌐 ' + U('lang');
+    $('.t2').textContent = U('sub');
+    var cur = LANGS.filter(function (l) { return l.id === L; })[0];
+    $('.lbtn').innerHTML = GLOBE + '<span></span>' + CHEV;
+    $('.lbtn span').textContent = cur ? cur.label : U('lang');
+    $('.lbtn').setAttribute('aria-label', U('lang') + ': ' + (cur ? cur.label : ''));
     if (TAB) $('.hbtn').textContent = U('home'); else $('.x').setAttribute('aria-label', U('close'));
     inp.placeholder = U('placeholder');
     inp.setAttribute('aria-label', U('placeholder'));
