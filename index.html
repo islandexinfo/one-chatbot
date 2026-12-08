@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ONEチャットボット デモ</title>
+<meta name="robots" content="noindex">
+<style>
+/* VOICE: 社内向けの確認ページ。落ち着いた案内
+   IDEA: 宿のフロントに置く案内カード
+   PICTURE: 右下で動くチャットボットそのもの＋Q&A一覧
+   COLOUR and TYPE: 海の青 #1d5f8a、白地、珊瑚色アクセント。日本語ゴシック
+   LAYOUT: 上に説明、下にQ&A表。チャットは右下に固定 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1b1615);--ink:light-dark(#333333,#f1e9e2);--sub:light-dark(#6b5d55,#b9aaa0);--line:light-dark(#efe3d2,#3a2f2c);--sea:#31b8b9;--coral:#31b8b9;--brown:#302222;--pale:light-dark(#f6e7d2,#2a2220)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Hiragino Sans","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+.top{background:var(--pale);color:var(--brown)}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+.top p{margin:0;max-width:62ch}
+.open{margin-top:20px;border:0;background:var(--sea);color:var(--brown);font:700 16px/1 inherit;padding:14px 26px;border-radius:64px;cursor:pointer;min-height:48px}
+.open:focus-visible{outline:3px solid var(--brown);outline-offset:3px}
+.try{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.try span{background:#fff;border-radius:999px;padding:4px 12px;font-size:14px}
+h2{font-size:22px;margin:0 0 6px}
+.note{color:var(--sub);font-size:14px;margin:0 0 16px}
+.legend{display:inline-block;background:#fff1d6;color:#7a4b00;border-radius:6px;padding:1px 8px;font-size:12.5px;font-weight:700;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--sub);font-weight:600}
+td.a{white-space:pre-wrap}
+td.k{color:var(--sub);font-size:13px}
+tr.cat td{background:var(--pale);font-weight:700;color:var(--brown)}
+:root[data-theme=dark] tr.cat td{color:#f1e9e2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) tr.cat td{color:#f1e9e2}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;white-space:normal;color:var(--sub)}.stack td:empty{display:none}.stack tr.cat td{padding-inline-start:8px}.stack tr.cat td::before{display:none}}
+</style>
+</head>
+<body>
+<section class="band top"><div class="wrap">
+<h1>ゲストハウスONE チャットボット</h1>
+<p>AIを使わず、用意した回答文だけで答えるチャットボットです（日本語・英語）。見出しの「🌐 言語」で切り替えられます。右下の「チャットで相談」ボタンを押すか、下のボタンから開いて試せます。ボタンで選ぶ方法と、質問を入力する方法の両方に対応しています。</p>
+<button class="open" type="button" id="openBtn">チャットを開く</button>
+<p style="margin:14px 0 0"><a href="tablet.html" style="color:inherit;font-weight:700">フロントのタブレット用の画面を開く →</a></p>
+<div class="try"><span>入力例：</span><span>駐車場ある？</span><span>夜遅く着きます</span><span>シャンプーは？</span><span>キャンセル料</span><span>子連れ</span></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>登録しているQ&A（<span id="cnt"></span>件）</h2>
+<p class="note"><span class="legend">要確認</span> の付いた回答は、公式サイトに記載がない内容です（楽天トラベルの掲載情報から仮に入れたもの、または回答が空欄のもの）。公開前にスタッフの確認が必要です。</p>
+<table class="stack"><thead><tr><th>質問</th><th>回答</th><th>確認</th><th>反応する言葉</th></tr></thead><tbody id="tb"></tbody></table>
+</div></section>
+
+<script src="chatbot.js"></script>
+<script>
+{
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const B = window.ONEChatbot;
+  document.getElementById('cnt').textContent = B.data.length;
+  document.getElementById('tb').innerHTML = B.cats.map(c =>
+    `<tr class="cat"><td colspan="4">${esc(B.ui.ja.cats[c])} / ${esc(B.ui.en.cats[c])}</td></tr>` +
+    B.data.filter(x => x.cat === c).map(x =>
+      `<tr><td data-l="質問">${esc(x.q.ja)}<br><span style="color:var(--sub)">${esc(x.q.en)}</span><br><small style="color:var(--sub)">${x.top ? '最初にボタンで表示' : '「ほかの質問を見る」・入力欄で表示'}</small></td><td class="a" data-l="回答">${esc(x.a.ja)}</td><td data-l="確認">${x.chk ? '<span class="legend">要確認</span>' : ''}</td><td class="k" data-l="反応する言葉">${esc(x.kw.ja.join('、'))}</td></tr>`
+    ).join('')
+  ).join('');
+  document.getElementById('openBtn').addEventListener('click', () => B.open());
+}
+</script>
+</body>
+</html>
