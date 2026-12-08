@@ -63,7 +63,7 @@
       maybe: 'Did you mean one of these?', none: 'None of these',
       nohit: 'Sorry, I couldn\'t find an answer to that.\nPlease try other words, or choose from the buttons below.',
       askStaff: 'Contact our staff',
-      contactWeb: 'Sorry about that. Our staff will be happy to help. Please contact us here:\n・[Official LINE]({line})\n・[Contact form (Japanese page)]({form})\n・Phone: +81-980-79-9233',
+      contactWeb: 'Sorry about that. Our staff will be happy to help. Please contact us here:\n・[Official LINE]({line})\n・[Contact form (Japanese page)]({form})\n・Phone: 0980-79-9233 (from outside Japan: +81-980-79-9233)',
       contactTablet: 'Sorry about that. Please feel free to ask our staff at the front desk.\n[To be confirmed: who to contact when no staff is at the desk]',
       cats: { yoyaku: 'Booking & Prices', 'in': 'Check-in & House Rules', room: 'Rooms & Facilities', acc: 'Access & Parking', osusume: 'Local Tips' }
     },
@@ -97,7 +97,7 @@
       q: { ja: 'キャンセル料は？', en: 'What is the cancellation policy?' },
       a: {
         ja: 'ご予約日の前日以降：税込宿泊料金の20%\nご予約日の当日：税込宿泊料金の100%',
-        en: 'From the day before your stay: 20% of the room charge (tax included)\nOn the day of your stay: 100% of the room charge (tax included)'
+        en: 'Cancellation fees (based on the room charge including tax):\n・From the day before your stay: 20%\n・On the day of your stay: 100%'
       },
       kw: { ja: ['きゃんせる', '取り消し', '取消', '変更', '日程変更'], en: ['cancel', 'refund', 'change date', 'change my'] } },
     { id: 'y4', cat: 'yoyaku', top: 1,
@@ -117,7 +117,7 @@
       kw: { ja: ['支払', '払い', 'かーど', 'くれじっと', '現金', 'ぺいぺい', '電子まねー', '決済', '前払い'], en: ['pay', 'card', 'credit', 'cash', 'visa', 'master', 'amex'] } },
     { id: 'y6', cat: 'yoyaku',
       q: { ja: '領収書はもらえる？', en: 'Can I get a receipt?' },
-      a: { ja: 'インボイス制度に対応した領収書を発行いたします。', en: 'Yes. We can issue a receipt (compatible with Japan\'s invoice system).' },
+      a: { ja: 'インボイス制度に対応した領収書を発行いたします。', en: 'Yes, we can issue a receipt. It meets the requirements of Japan\'s invoice system (qualified invoice).' },
       chk: true,
       kw: { ja: ['領収書', 'りょうしゅう', 'いんぼいす', 'れしーと', '経費', '宛名'], en: ['receipt', 'invoice'] } },
     { id: 'y7', cat: 'yoyaku',
@@ -136,7 +136,7 @@
       q: { ja: '問い合わせ先を知りたい', en: 'How can I contact you?' },
       a: {
         ja: '・[公式LINE]({line})\n・[お問い合わせフォーム]({form})\n・お電話：{tel}',
-        en: '・[Official LINE]({line})\n・[Contact form (Japanese page)]({form})\n・Phone: +81-980-79-9233'
+        en: '・[Official LINE]({line})\n・[Contact form (Japanese page)]({form})\n・Phone: 0980-79-9233 (from outside Japan: +81-980-79-9233)'
       },
       kw: { ja: ['問い合わせ', '問合せ', '連絡', '電話', 'でんわ', 'line', 'らいん', 'めーる', 'すたっふ', '相談'], en: ['contact', 'phone', 'call', 'line', 'email', 'mail', 'staff', 'talk'] } },
 
@@ -152,7 +152,7 @@
       q: { ja: '20時より遅く到着する場合は？', en: 'What if I arrive after 20:00?' },
       a: {
         ja: '20:00を過ぎる場合は、必ずお電話でご連絡ください（{tel}）。ご連絡がないまま20:00を過ぎると、ご予約が取り消しになる場合があります。\n21:00を過ぎるチェックインは、レイトチェックイン代として1名様1,000円を頂戴します。22:00以降のチェックインはお受けしておりません。',
-        en: 'If you will arrive after 20:00, please be sure to call us (+81-980-79-9233). If you arrive after 20:00 without contacting us, your booking may be cancelled.\nCheck-in after 21:00 costs a late check-in fee of 1,000 yen per person. We cannot accept check-in after 22:00.'
+        en: 'If you expect to arrive after 20:00, please be sure to call us at 0980-79-9233 (from outside Japan: +81-980-79-9233). If you arrive after 20:00 without contacting us, your booking may be cancelled.\nCheck-in after 21:00 costs a late check-in fee of 1,000 yen per person. We cannot accept check-in after 22:00.'
       },
       chk: true,
       kw: { ja: ['夜遅', '着き', '着く', '遅れ', '遅く', '遅い', '遅刻', 'れいと', '21時', '22時', '最終', '間に合わ'], en: ['late', 'after 20', 'after 8', 'night', 'delay', 'arrive late'] } },
@@ -160,7 +160,7 @@
       q: { ja: '荷物は預けられる？', en: 'Can I leave my luggage?' },
       a: {
         ja: '【要確認：チェックイン前・チェックアウト後の荷物預かりの可否と時間】\nお荷物を先に宅配便で送りたい場合は、宿が事前にお受けした場合に限りお預かりし、チェックインのときにお渡しします。必ず事前にご連絡ください。',
-        en: '[To be confirmed: luggage storage before check-in / after check-out]\nIf you want to send your luggage ahead by courier, we can only keep it if we have agreed in advance. We will hand it to you at check-in. Please be sure to contact us first.'
+        en: '[To be confirmed: luggage storage before check-in / after check-out]\nIf you want to send your luggage ahead by courier, we can only hold it if we have agreed to this in advance. We will hand it to you at check-in. Please be sure to contact us first.'
       },
       chk: true,
       kw: { ja: ['荷物', '預か', '預け', 'あずけ', 'すーつけーす', 'きゃりー', '宅配', '送りたい', '郵送'], en: ['luggage', 'baggage', 'bag', 'suitcase', 'store', 'storage', 'leave my', 'courier', 'delivery'] } },
@@ -168,7 +168,7 @@
       q: { ja: '館内のルールは？', en: 'What are the house rules?' },
       a: {
         ja: '・門限はなく、ご宿泊の方は24時間出入りできます。入口は自動ロックなので、暗証番号を入力してお入りください。\n・消灯時間は夜11:00〜翌朝6:00です。この間は大きな声での会話や、ドライヤー・洗濯機・乾燥機のご利用はお控えください。\n・ベッドメイクはご自身でお願いしています。\n・ご宿泊の方以外を客室に入れることはできません。\n・ゴミは「燃えるゴミ・ペットボトル・缶・瓶」に分けてください（ペットボトルのラベルとふたは燃えるゴミです）。',
-        en: '・There is no curfew. Guests can come and go 24 hours a day. The entrance locks automatically, so please enter the PIN code.\n・Quiet hours are 23:00-6:00. Please avoid loud talking and using hair dryers, washing machines and dryers during this time.\n・Please make your own bed.\n・Only registered guests may enter the guest rooms.\n・Please sort your trash into burnable, PET bottles, cans and glass bottles (PET bottle labels and caps are burnable).'
+        en: '・There is no curfew. Guests can come and go 24 hours a day. The entrance has an automatic lock, so please enter your PIN code to get in.\n・Lights-out (quiet hours) is from 23:00 to 6:00. During this time, please avoid loud conversations and do not use hair dryers, washing machines or dryers.\n・Please make your own bed.\n・Only registered guests may enter the guest rooms.\n・Please sort your trash into burnable, PET bottles, cans and glass bottles (PET bottle labels and caps are burnable).'
       },
       kw: { ja: ['るーる', '消灯', '門限', '夜中', '深夜', '出入り', '外出', '暗証番号', '静か', '何時まで', 'ごみ', '分別', 'べっどめいく', 'しーつ', '友達', '友人', '来客', '面会'], en: ['rule', 'curfew', 'quiet', 'noise', 'pin', 'code', 'door', 'trash', 'garbage', 'rubbish', 'bed making', 'make the bed', 'sheet', 'friend', 'visitor'] } },
     { id: 'c5', cat: 'in',
@@ -182,7 +182,7 @@
       q: { ja: '鍵や貴重品の管理は？', en: 'How about keys and valuables?' },
       a: {
         ja: '各お部屋に電子キーロックが付いています。無料のロッカーもございますので、貴重品はお客様ご自身で管理をお願いいたします。',
-        en: 'Each room has an electronic lock. Free lockers are available, so please keep your valuables safe yourself.'
+        en: 'Each room has an electronic lock. Free lockers are available. Please look after your own valuables.'
       },
       kw: { ja: ['鍵', 'かぎ', 'かーどきー', '電子きー', 'ろっかー', '貴重品', 'せきゅりてぃ', '盗難'], en: ['key', 'lock', 'locker', 'valuable', 'safe', 'security'] } },
     { id: 'c7', cat: 'in',
@@ -202,14 +202,14 @@
       q: { ja: '女性専用ドミトリーについて知りたい', en: 'Tell me about the female-only dormitory' },
       a: {
         ja: '女性専用ドミトリー「GETTO（月桃）」は定員6名のお部屋で、電子キーロック付きです。女性専用トイレがございます。シャワーは男女共用です。\n夜間に困ったことがあれば、[公式LINE]({line})にご連絡いただければ対応できる場合がございます。\n詳しくは[GETTOのご案内](https://onemiyakojima.jp/posts/womens-dormitory-miyakojima)をご覧ください。',
-        en: 'Our female-only dormitory "GETTO" has 6 beds and an electronic lock. There is a women-only toilet. Showers are shared by men and women.\nIf you need help at night, please message our [official LINE]({line}) and we may be able to assist.\nFor details, see [About GETTO (Japanese)](https://onemiyakojima.jp/posts/womens-dormitory-miyakojima).'
+        en: 'Our female-only dormitory "GETTO" has 6 beds and an electronic lock. There is a women-only toilet. The showers are shared with male guests.\nIf you need help at night, please message our [official LINE]({line}) and we may be able to assist.\nFor details, see [About GETTO (Japanese)](https://onemiyakojima.jp/posts/womens-dormitory-miyakojima).'
       },
       kw: { ja: ['女性', '女子', '女の子', 'げっと', '月桃', 'ひとり旅', '一人旅', '安心', '防犯'], en: ['female', 'women', 'woman', 'girl', 'ladies', 'getto', 'solo', 'safe'] } },
     { id: 'r3', cat: 'room', top: 1,
       q: { ja: 'シャワー・タオル・ドライヤーは？', en: 'Showers, towels and hair dryers?' },
       a: {
         ja: '共用のシャワーブースが2つ、トイレが4つございます。\nシャンプー・ボディソープ、ドライヤー、ヘアアイロンは無料でお使いいただけます。\nタオルセットは500円、歯ブラシは100円でご用意しています。',
-        en: 'There are 2 shared shower booths and 4 toilets.\nShampoo, body soap, hair dryers and a hair iron are free to use.\nA towel set is 500 yen and a toothbrush is 100 yen.'
+        en: 'There are 2 shared shower booths and 4 toilets.\nShampoo, body soap, hair dryers and a hair straightener are free to use.\nTowel sets are available for 500 yen and toothbrushes for 100 yen.'
       },
       kw: { ja: ['しゃわー', '風呂', 'ふろ', '湯船', '温泉', '入浴', 'といれ', 'たおる', 'しゃんぷー', 'ぼでぃそーぷ', '石鹸', 'あめにてぃ', '歯ぶらし', 'はぶらし', 'どらいやー', 'へああいろん'], en: ['shower', 'bath', 'toilet', 'towel', 'shampoo', 'soap', 'amenit', 'toothbrush', 'dryer', 'hair'] } },
     { id: 'r4', cat: 'room', top: 1,
@@ -230,21 +230,21 @@
       q: { ja: '洗濯はできる？', en: 'Can I do laundry?' },
       a: {
         ja: '洗濯機・乾燥機がございます（各1回100円）。消灯時間（夜11:00〜翌朝6:00）中のご利用はお控えください。',
-        en: 'Yes, we have a washing machine and a dryer (100 yen each per use). Please do not use them during quiet hours (23:00-6:00).'
+        en: 'Yes, we have a washing machine and a dryer (100 yen each per use). Please do not use them during lights-out (23:00-6:00).'
       },
       kw: { ja: ['洗濯', 'せんたく', 'らんどりー', '乾燥'], en: ['laundry', 'wash', 'dryer', 'clothes'] } },
     { id: 'r7', cat: 'room',
       q: { ja: 'エレベーターはある？', en: 'Is there an elevator?' },
       a: {
         ja: '宿は階段で3階まで上がった先にあり、エレベーターはございません。足の不自由な方や高い所が苦手な方には、残念ながら不向きな場所かと思います。\nお荷物をご自身で運べないときは、お気軽にスタッフへお声がけください。',
-        en: 'The guesthouse is on the 3rd floor and there is no elevator, only stairs. Unfortunately, it may not be suitable for guests with limited mobility.\nIf you cannot carry your luggage up yourself, please ask our staff.'
+        en: 'The guesthouse is on the 3rd floor (two flights of stairs up), and there is no elevator. Unfortunately, it may not be suitable for guests with limited mobility.\nIf you cannot carry your luggage up yourself, please ask our staff.'
       },
       kw: { ja: ['えれべーたー', '階段', '3階', '三階', '車いす', '車椅子', 'ばりあふりー', '重い'], en: ['elevator', 'lift', 'stairs', 'floor', 'wheelchair', 'accessib'] } },
     { id: 'r8', cat: 'room',
       q: { ja: 'レンタルや売店はある？', en: 'Do you rent or sell anything?' },
       a: {
-        ja: 'タオルセット・シュノーケルセット・ヨガマットなどのレンタルがございます。\nソフトドリンク・お酒・軽食・オリジナルTシャツなども販売しています（飲み物100円〜、マリングッズ500円〜）。',
-        en: 'We rent towel sets, snorkel sets, yoga mats and more.\nWe also sell soft drinks, alcohol, snacks and original T-shirts (drinks from 100 yen, marine goods from 500 yen).'
+        ja: 'タオルセット・シュノーケルセット・ヨガマットなどのレンタルがございます。\nソフトドリンク・お酒・軽食・オリジナルTシャツなども販売しています。\n料金の目安：飲み物100円〜、マリングッズ500円〜',
+        en: 'We rent towel sets, snorkel sets, yoga mats and more.\nWe also sell soft drinks, alcohol, snacks and original T-shirts.\nPrices start from 100 yen for drinks and 500 yen for marine goods.'
       },
       kw: { ja: ['れんたる', '貸し出し', '貸出', '借り', '売店', '購入', '買え', 'しゅのーける', 'よがまっと', 'お酒', '飲み物', 'tしゃつ', 'まりん'], en: ['rent', 'borrow', 'snorkel', 'yoga', 'shop', 'buy', 'sell', 'drink', 'beer', 't-shirt', 'souvenir'] } },
 
@@ -253,14 +253,14 @@
       q: { ja: '場所・住所は？', en: 'Where are you located?' },
       a: {
         ja: '〒906-0012 沖縄県宮古島市平良西里329 3Fです。\n宮古島で一番の繁華街「西里通り」から歩いて1分の場所にございます。',
-        en: '3F, 329 Nishizato, Hirara, Miyakojima City, Okinawa 906-0012, Japan.\nWe are a 1-minute walk from Nishizato Street, the liveliest street in Miyakojima.'
+        en: '3F, 329 Nishizato, Hirara, Miyakojima City, Okinawa 906-0012, Japan.\nWe are a 1-minute walk from Nishizato Street, the main nightlife area of Miyakojima.'
       },
       kw: { ja: ['住所', '場所', 'どこ', '地図', 'まっぷ', '西里', 'あくせす', '行き方'], en: ['address', 'where', 'location', 'map', 'find you', 'nishizato'] } },
     { id: 'a2', cat: 'acc', top: 1,
       q: { ja: '空港からの行き方は？', en: 'How do I get here from the airport?' },
       a: {
         ja: '宮古空港から車で10分、下地島空港から車で20分です。\nバスでもお越しいただけます。バス停「北小前」から歩いて1分です。',
-        en: 'It is 10 minutes by car from Miyako Airport and 20 minutes by car from Shimojishima Airport.\nYou can also come by bus. We are a 1-minute walk from the "Kitasho-mae" bus stop.'
+        en: 'It is 10 minutes by car from Miyako Airport and 20 minutes by car from Shimojishima Airport.\nYou can also come by bus. We are a 1-minute walk from the "Kitasho-mae" (北小前) bus stop.'
       },
       kw: { ja: ['空港', 'ばす', 'たくしー', '行き方', '下地島', '北小前', '何分'], en: ['airport', 'bus stop', 'bus', 'taxi', 'get here', 'shimojishima', 'how to get', 'transport'] } },
     { id: 'a3', cat: 'acc', top: 1,
