@@ -89,10 +89,10 @@
     { id: 'y2', cat: 'yoyaku', top: 1,
       q: { ja: '予約・空室の確認をしたい', en: 'How do I book or check availability?' },
       a: {
-        ja: 'ご予約・空室状況のご確認は、[予約ページ]({book})から承っております。[公式LINE]({line})からもご予約いただけます。\n当日のご予約状況は、[Instagram]({insta})でもお知らせしております。',
-        en: 'You can book and check availability on our [booking page]({book}). You can also [book via LINE]({line}).\nSame-day availability is also posted on our [Instagram]({insta}).'
+        ja: 'ご予約・空室状況のご確認は、[予約ページ]({book})から承っております。[公式LINE]({line})からもご予約いただけます。\n当日のご予約は、お電話（{tel}）または[公式LINE]({line})で直接お問い合わせください。',
+        en: 'You can book and check availability on our [booking page]({book}). You can also [book via LINE]({line}).\nFor same-day bookings, please contact us directly by phone (0980-79-9233, from outside Japan: +81-980-79-9233) or via [LINE]({line}).'
       },
-      kw: { ja: ['予約', '空き', '空室', '泊まりたい', '申し込', '満室', '当日', 'いんすた'], en: ['book', 'reserv', 'availab', 'vacan', 'room free', 'same day', 'tonight', 'instagram'] } },
+      kw: { ja: ['予約', '空き', '空室', '泊まりたい', '申し込', '満室', '当日', '今日', '今夜'], en: ['book', 'reserv', 'availab', 'vacan', 'room free', 'same day', 'tonight', 'today'] } },
     { id: 'y3', cat: 'yoyaku', top: 1,
       q: { ja: 'キャンセル料は？', en: 'What is the cancellation policy?' },
       a: {
@@ -210,7 +210,7 @@
     { id: 'r3', cat: 'room', top: 1,
       q: { ja: 'シャワー・タオル・ドライヤーは？', en: 'Showers, towels and hair dryers?' },
       a: {
-        ja: '共用のシャワーブースが2つ、トイレが4つございます。\nシャンプー・コンディショナー・ボディソープ、ドライヤー、ヘアアイロンは無料でご利用いただけます。\nミニバスタオルは1枚目は無料、2枚目からは1枚200円で承っております。歯ブラシは100円でご用意しております。',
+        ja: '共用のシャワーブースが2つ、トイレが4つございます。\nシャンプー・コンディショナー・ボディソープ、ドライヤー、ヘアアイロンは無料でご利用いただけます。\nレンタルミニバスタオルは1枚目は無料、2枚目からは1枚200円で承っております。歯ブラシは100円でご用意しております。',
         en: 'There are 2 shared shower booths and 4 toilets.\nShampoo, conditioner, body soap, hair dryers and a hair straightener are free to use.\nYour first small bath towel is free; additional towels are 200 yen each. Toothbrushes are 100 yen.'
       },
       kw: { ja: ['しゃわー', '風呂', 'ふろ', '湯船', '温泉', '入浴', 'といれ', 'たおる', 'しゃんぷー', 'ぼでぃそーぷ', '石鹸', 'あめにてぃ', '歯ぶらし', 'はぶらし', 'どらいやー', 'へああいろん'], en: ['shower', 'bath', 'toilet', 'towel', 'shampoo', 'soap', 'amenit', 'toothbrush', 'dryer', 'hair'] } },
@@ -245,7 +245,7 @@
     { id: 'r8', cat: 'room',
       q: { ja: 'レンタルや売店はある？', en: 'Do you rent or sell anything?' },
       a: {
-        ja: 'ミニバスタオル（1枚目無料、2枚目から1枚200円）・シュノーケルセット・ヨガマットなどの貸し出しを行っております。\nソフトドリンク・お酒・軽食・オリジナルTシャツなどの販売もございます。\n料金の目安：飲み物100円〜、マリングッズ500円〜',
+        ja: 'レンタルミニバスタオル（1枚目無料、2枚目から1枚200円）・シュノーケルセット・ヨガマットなどの貸し出しを行っております。\nソフトドリンク・お酒・軽食・オリジナルTシャツなどの販売もございます。\n料金の目安：飲み物100円〜、マリングッズ500円〜',
         en: 'We rent small bath towels (first one free, 200 yen each after that), snorkel sets, yoga mats and more.\nWe also sell soft drinks, alcohol, snacks and original T-shirts.\nPrices start from 100 yen for drinks and 500 yen for marine goods.'
       },
       kw: { ja: ['れんたる', '貸し出し', '貸出', '借り', '売店', '購入', '買え', 'しゅのーける', 'よがまっと', 'お酒', '飲み物', 'tしゃつ', 'まりん'], en: ['rent', 'borrow', 'snorkel', 'yoga', 'shop', 'buy', 'sell', 'drink', 'beer', 't-shirt', 'souvenir'] } },
@@ -261,10 +261,10 @@
     { id: 'a2', cat: 'acc', top: 1,
       q: { ja: '空港からの行き方は？', en: 'How do I get here from the airport?' },
       a: {
-        ja: '宮古空港からは車で約10分、下地島空港からは車で約20分です。\nバスでもお越しいただけます。最寄りのバス停「北小前」から徒歩1分です。',
-        en: 'It is 10 minutes by car from Miyako Airport and 20 minutes by car from Shimojishima Airport.\nYou can also come by bus. We are a 1-minute walk from the "Kitasho-mae" (北小前) bus stop.'
+        ja: '宮古空港からは車で約10分、下地島空港からは車で約20分です。\n路線バスでお越しの場合は、宮古協栄バスの「9番 みやこ下地島空港リゾート線」が、宮古空港・下地島空港のどちらからも最寄りの「北小前」バス停に止まります（北小前から徒歩1分）。時刻表は[宮古協栄バスのページ](https://385kyoei.com/route/)でご確認いただけます。\nタクシーをご利用の場合は、[宮古タクシー事業協同組合](https://www.miya-taxi.com/)（0980-72-4123）などをご利用ください。',
+        en: 'It is about 10 minutes by car from Miyako Airport and about 20 minutes by car from Shimojishima Airport.\nBy bus, Miyako Kyoei Bus route 9 (Miyako Shimojishima Airport Resort Line) runs from both Miyako Airport and Shimojishima Airport and stops at "Kitasho-mae" (北小前), a 1-minute walk from us. See the timetable on the [Miyako Kyoei Bus website (Japanese)](https://385kyoei.com/route/).\nFor a taxi, you can call [Miyako Taxi Cooperative (Japanese)](https://www.miya-taxi.com/) at 0980-72-4123 (from outside Japan: +81-980-72-4123).'
       },
-      kw: { ja: ['空港', 'ばす', 'たくしー', '行き方', '下地島', '北小前', '何分'], en: ['airport', 'bus stop', 'bus', 'taxi', 'get here', 'shimojishima', 'how to get', 'transport'] } },
+      kw: { ja: ['空港', 'ばす', 'たくしー', '行き方', '下地島', '北小前', '何分', '協栄', '時刻表', '路線'], en: ['airport', 'bus stop', 'bus', 'taxi', 'get here', 'shimojishima', 'how to get', 'transport', 'timetable', 'cab'] } },
     { id: 'a3', cat: 'acc', top: 1,
       q: { ja: '駐車場はある？', en: 'Is there parking?' },
       a: {
@@ -302,6 +302,13 @@
         en: 'Yes, the nearest beach is about a 20-minute walk away. Enjoy a relaxing stroll by the sea.'
       },
       kw: { ja: ['びーち', '海', 'うみ', '砂浜', '泳', 'しゅのーける'], en: ['beach', 'sea', 'ocean', 'swim', 'snorkel'] } },
+    { id: 'o6', cat: 'osusume',
+      q: { ja: 'マリンアクティビティのお店を知りたい', en: 'Where can I book marine activities?' },
+      a: {
+        ja: 'シュノーケリングやダイビングなどのお店をお探しの場合は、[宮古島美ら海連絡協議会の加盟ショップ一覧](https://m-chura.com/shops/)をご参考ください。海の環境保護と安全管理のガイドラインを守るお店が掲載されています。\nなお、加盟ショップでは「美ら海協力金」（1日500円）へのご協力が呼びかけられています。',
+        en: 'If you are looking for snorkeling, diving or other marine activities, please see the [member shop list of the Miyakojima Marine Council (Japanese)](https://m-chura.com/shops/). The listed shops follow guidelines for marine environmental protection and safety management.\nPlease note that member shops ask visitors to contribute to the "Churaumi" marine conservation fund (500 yen per day).'
+      },
+      kw: { ja: ['まりん', 'しゅのーけ', 'だいびんぐ', 'ついあー', 'あくてぃびてぃ', '体験', 'ぼーと', 'かやっく', 'さっぷ', 'すきゅーば', 'お店', 'ショップ', '業者', '美ら海'], en: ['marine', 'snorkel', 'diving', 'dive', 'tour', 'activit', 'boat', 'kayak', 'sup', 'scuba'] } },
     { id: 'o5', cat: 'osusume',
       q: { ja: 'スタッフを募集している？', en: 'Are you hiring staff?' },
       a: {
