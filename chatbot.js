@@ -302,13 +302,13 @@
         en: 'Yes, the nearest beach is about a 20-minute walk away. Enjoy a relaxing stroll by the sea.'
       },
       kw: { ja: ['びーち', '海', 'うみ', '砂浜', '泳', 'しゅのーける'], en: ['beach', 'sea', 'ocean', 'swim', 'snorkel'] } },
-    { id: 'o6', cat: 'osusume',
-      q: { ja: 'マリンアクティビティのお店を知りたい', en: 'Where can I book marine activities?' },
+    { id: 'o6', cat: 'osusume', top: 1,
+      q: { ja: 'おすすめのマリンショップは？', en: 'Where can I book marine activities?' },
       a: {
         ja: 'シュノーケリングやダイビングなどのお店をお探しの場合は、[宮古島美ら海連絡協議会の加盟ショップ一覧](https://m-chura.com/shops/)をご参考ください。海の環境保護と安全管理のガイドラインを守るお店が掲載されています。\nなお、加盟ショップでは「美ら海協力金」（1日500円）へのご協力が呼びかけられています。',
         en: 'If you are looking for snorkeling, diving or other marine activities, please see the [member shop list of the Miyakojima Marine Council (Japanese)](https://m-chura.com/shops/). The listed shops follow guidelines for marine environmental protection and safety management.\nPlease note that member shops ask visitors to contribute to the "Churaumi" marine conservation fund (500 yen per day).'
       },
-      kw: { ja: ['まりん', 'しゅのーけ', 'だいびんぐ', 'ついあー', 'あくてぃびてぃ', '体験', 'ぼーと', 'かやっく', 'さっぷ', 'すきゅーば', 'お店', 'ショップ', '業者', '美ら海'], en: ['marine', 'snorkel', 'diving', 'dive', 'tour', 'activit', 'boat', 'kayak', 'sup', 'scuba'] } },
+      kw: { ja: ['まりん', 'しゅのーけ', 'だいびんぐ', 'ついあー', 'あくてぃびてぃ', '体験', 'ぼーと', 'かやっく', 'さっぷ', 'すきゅーば', 'お店', 'ショップ', '業者', '美ら海', 'まりんしょっぷ', 'マリンショップ'], en: ['marine', 'snorkel', 'diving', 'dive', 'tour', 'activit', 'boat', 'kayak', 'sup', 'scuba'] } },
     { id: 'o5', cat: 'osusume',
       q: { ja: 'スタッフを募集している？', en: 'Are you hiring staff?' },
       a: {
