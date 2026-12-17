@@ -159,11 +159,10 @@
     { id: 'c3', cat: 'in', top: 1,
       q: { ja: '荷物は預けられる？', en: 'Can I leave my luggage?' },
       a: {
-        ja: '【要確認：チェックイン前・チェックアウト後の荷物預かりの可否と時間】\nお荷物を先に宅配便で送りたい場合は、宿が事前にお受けした場合に限りお預かりし、チェックインのときにお渡しします。必ず事前にご連絡ください。',
-        en: '[To be confirmed: luggage storage before check-in / after check-out]\nIf you want to send your luggage ahead by courier, we can only hold it if we have agreed to this in advance. We will hand it to you at check-in. Please be sure to contact us first.'
+        ja: 'チェックイン前のお荷物は、ゲストハウスONEが入っている建物（エビスビル）の1階にある荷物預かりロッカーでお預かりできます。ご利用の際は、事前に[公式LINE]({line})かお電話（{tel}）でご連絡ください。\nお荷物を先に宅配便で送りたい場合は、事前にお受けした場合に限りお預かりし、チェックインのときにお渡しします。こちらも必ず事前にご連絡ください。',
+        en: 'Before check-in, you can leave your luggage in the luggage lockers on the 1st floor of the building where Guesthouse ONE is located (Ebisu Building). Please contact us in advance via [LINE]({line}) or by phone (0980-79-9233, from outside Japan: +81-980-79-9233).\nIf you want to send your luggage ahead by courier, we can only hold it if we have agreed to this in advance. We will hand it to you at check-in. Please be sure to contact us first.'
       },
-      chk: true,
-      kw: { ja: ['荷物', '預か', '預け', 'あずけ', 'すーつけーす', 'きゃりー', '宅配', '送りたい', '郵送'], en: ['luggage', 'baggage', 'bag', 'suitcase', 'store', 'storage', 'leave my', 'courier', 'delivery'] } },
+      kw: { ja: ['荷物', '預か', '預け', 'あずけ', 'すーつけーす', 'きゃりー', '宅配', '送りたい', '郵送', 'ろっかー', 'えびすびる'], en: ['luggage', 'baggage', 'bag', 'suitcase', 'store', 'storage', 'leave my', 'courier', 'delivery', 'locker'] } },
     { id: 'c4', cat: 'in', top: 1,
       q: { ja: '館内のルールは？', en: 'What are the house rules?' },
       a: {
@@ -208,17 +207,17 @@
     { id: 'r3', cat: 'room', top: 1,
       q: { ja: 'シャワー・タオル・ドライヤーは？', en: 'Showers, towels and hair dryers?' },
       a: {
-        ja: '共用のシャワーブースが2つ、トイレが4つございます。\nシャンプー・ボディソープ、ドライヤー、ヘアアイロンは無料でお使いいただけます。\nタオルセットは500円、歯ブラシは100円でご用意しています。',
-        en: 'There are 2 shared shower booths and 4 toilets.\nShampoo, body soap, hair dryers and a hair straightener are free to use.\nTowel sets are available for 500 yen and toothbrushes for 100 yen.'
+        ja: '共用のシャワーブースが2つ、トイレが4つございます。\nシャンプー・コンディショナー・ボディソープ、ドライヤー、ヘアアイロンは無料でお使いいただけます。\nミニバスタオルは1枚目が無料、2枚目からは1枚200円です。歯ブラシは100円でご用意しています。',
+        en: 'There are 2 shared shower booths and 4 toilets.\nShampoo, conditioner, body soap, hair dryers and a hair straightener are free to use.\nYour first small bath towel is free; additional towels are 200 yen each. Toothbrushes are 100 yen.'
       },
       kw: { ja: ['しゃわー', '風呂', 'ふろ', '湯船', '温泉', '入浴', 'といれ', 'たおる', 'しゃんぷー', 'ぼでぃそーぷ', '石鹸', 'あめにてぃ', '歯ぶらし', 'はぶらし', 'どらいやー', 'へああいろん'], en: ['shower', 'bath', 'toilet', 'towel', 'shampoo', 'soap', 'amenit', 'toothbrush', 'dryer', 'hair'] } },
     { id: 'r4', cat: 'room', top: 1,
       q: { ja: 'Wi-Fiや仕事ができる場所は？', en: 'Is there Wi-Fi or a place to work?' },
       a: {
-        ja: '全室でWi-Fiをお使いいただけます（下り100〜150Mbps程度）。\n宮古島最大級のコワーキングスペースを併設していて、個室ブース・ワークスペースとも、ご宿泊の方は無料です。オンライン会議ができる防音室もございます。宿泊なしのドロップイン利用もできます。',
-        en: 'Wi-Fi is available in all rooms (about 100-150 Mbps download).\nWe have one of the largest coworking spaces in Miyakojima. Private booths and the workspace are free for guests. There is also a soundproof room for online meetings. Drop-in use without staying is also possible.'
+        ja: '全室でWi-Fiをお使いいただけます（下り100〜150Mbps程度）。\n宮古島最大級のコワーキングスペースを併設していて、個室ブース・ワークスペースとも、ご宿泊の方は無料です。オンライン会議ができる防音室もございます。',
+        en: 'Wi-Fi is available in all rooms (about 100-150 Mbps download).\nWe have one of the largest coworking spaces in Miyakojima. Private booths and the workspace are free for guests. There is also a soundproof room for online meetings.'
       },
-      kw: { ja: ['wifi', 'わいふぁい', 'ねっと', '電波', 'ぱすわーど', '速度', '仕事', 'わーけーしょん', 'こわーきんぐ', 'てれわーく', 'りもーと', '会議', 'てれかん', 'ぱそこん', 'ぶーす', '作業', 'どろっぷいん', '防音'], en: ['wifi', 'wi-fi', 'internet', 'password', 'work', 'cowork', 'remote', 'meeting', 'laptop', 'desk', 'drop-in', 'drop in'] } },
+      kw: { ja: ['wifi', 'わいふぁい', 'ねっと', '電波', 'ぱすわーど', '速度', '仕事', 'わーけーしょん', 'こわーきんぐ', 'てれわーく', 'りもーと', '会議', 'てれかん', 'ぱそこん', 'ぶーす', '作業', '防音'], en: ['wifi', 'wi-fi', 'internet', 'password', 'work', 'cowork', 'remote', 'meeting', 'laptop', 'desk'] } },
     { id: 'r5', cat: 'room',
       q: { ja: 'キッチンや冷蔵庫は使える？', en: 'Can I use the kitchen or fridge?' },
       a: {
@@ -243,8 +242,8 @@
     { id: 'r8', cat: 'room',
       q: { ja: 'レンタルや売店はある？', en: 'Do you rent or sell anything?' },
       a: {
-        ja: 'タオルセット・シュノーケルセット・ヨガマットなどのレンタルがございます。\nソフトドリンク・お酒・軽食・オリジナルTシャツなども販売しています。\n料金の目安：飲み物100円〜、マリングッズ500円〜',
-        en: 'We rent towel sets, snorkel sets, yoga mats and more.\nWe also sell soft drinks, alcohol, snacks and original T-shirts.\nPrices start from 100 yen for drinks and 500 yen for marine goods.'
+        ja: 'ミニバスタオル（1枚目無料、2枚目から1枚200円）・シュノーケルセット・ヨガマットなどのレンタルがございます。\nソフトドリンク・お酒・軽食・オリジナルTシャツなども販売しています。\n料金の目安：飲み物100円〜、マリングッズ500円〜',
+        en: 'We rent small bath towels (first one free, 200 yen each after that), snorkel sets, yoga mats and more.\nWe also sell soft drinks, alcohol, snacks and original T-shirts.\nPrices start from 100 yen for drinks and 500 yen for marine goods.'
       },
       kw: { ja: ['れんたる', '貸し出し', '貸出', '借り', '売店', '購入', '買え', 'しゅのーける', 'よがまっと', 'お酒', '飲み物', 'tしゃつ', 'まりん'], en: ['rent', 'borrow', 'snorkel', 'yoga', 'shop', 'buy', 'sell', 'drink', 'beer', 't-shirt', 'souvenir'] } },
 
