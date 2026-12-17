@@ -48,7 +48,7 @@
       nohit: '申し訳ございません。お答えできる内容が見つかりませんでした。\n言葉を変えて入力するか、下のボタンから選んでください。',
       askStaff: 'スタッフに問い合わせる',
       contactWeb: 'お手数をおかけします。スタッフが直接お答えしますので、こちらからお問い合わせください。\n・[公式LINE]({line})\n・[お問い合わせフォーム]({form})\n・お電話：{tel}',
-      contactTablet: 'お手数をおかけします。フロントのスタッフにお気軽にお声がけください。\n【要確認：スタッフ不在時の連絡先】',
+      contactTablet: 'お手数をおかけします。フロントのスタッフにお気軽にお声がけください。\nスタッフが見当たらないときは、お電話（{tel}）でご連絡ください。',
       cats: { yoyaku: '予約・料金', 'in': 'チェックイン・館内ルール', room: 'お部屋・設備', acc: 'アクセス・駐車場', osusume: '周辺・おすすめ' }
     },
     en: {
@@ -64,7 +64,7 @@
       nohit: 'Sorry, I couldn\'t find an answer to that.\nPlease try other words, or choose from the buttons below.',
       askStaff: 'Contact our staff',
       contactWeb: 'Sorry about that. Our staff will be happy to help. Please contact us here:\n・[Official LINE]({line})\n・[Contact form (Japanese page)]({form})\n・Phone: 0980-79-9233 (from outside Japan: +81-980-79-9233)',
-      contactTablet: 'Sorry about that. Please feel free to ask our staff at the front desk.\n[To be confirmed: who to contact when no staff is at the desk]',
+      contactTablet: 'Sorry about that. Please feel free to ask our staff at the front desk.\nIf no staff member is around, please call us at 0980-79-9233 (from outside Japan: +81-980-79-9233).',
       cats: { yoyaku: 'Booking & Prices', 'in': 'Check-in & House Rules', room: 'Rooms & Facilities', acc: 'Access & Parking', osusume: 'Local Tips' }
     },
     zh: { label: '繁體中文' },
@@ -110,15 +110,13 @@
     { id: 'y5', cat: 'yoyaku',
       q: { ja: '支払い方法と支払うタイミングは？', en: 'How and when do I pay?' },
       a: {
-        ja: '宿泊料金は、チェックインのときまでに全額お支払いいただきます。\nVISA・JCB・American Express・Diners Club・Mastercard・Discoverのクレジットカードがお使いいただけます。',
-        en: 'The full room charge must be paid by the time you check in.\nWe accept VISA, JCB, American Express, Diners Club, Mastercard and Discover.'
+        ja: '宿泊料金は、基本的にチェックインのときにお支払いいただきます。\n現金、PayPay、クレジットカード（VISA・JCB・American Express・Diners Club・Mastercard・Discover）がお使いいただけます。',
+        en: 'As a rule, please pay for your stay when you check in.\nWe accept cash, PayPay and credit cards (VISA, JCB, American Express, Diners Club, Mastercard and Discover).'
       },
-      chk: true,
-      kw: { ja: ['支払', '払い', 'かーど', 'くれじっと', '現金', 'ぺいぺい', '電子まねー', '決済', '前払い'], en: ['pay', 'card', 'credit', 'cash', 'visa', 'master', 'amex'] } },
+      kw: { ja: ['支払', '払い', 'かーど', 'くれじっと', '現金', 'ぺいぺい', 'paypay', '電子まねー', '決済', '前払い'], en: ['pay', 'card', 'credit', 'cash', 'visa', 'master', 'amex', 'paypay'] } },
     { id: 'y6', cat: 'yoyaku',
       q: { ja: '領収書はもらえる？', en: 'Can I get a receipt?' },
       a: { ja: 'インボイス制度に対応した領収書を発行いたします。', en: 'Yes, we can issue a receipt. It meets the requirements of Japan\'s invoice system (qualified invoice).' },
-      chk: true,
       kw: { ja: ['領収書', 'りょうしゅう', 'いんぼいす', 'れしーと', '経費', '宛名'], en: ['receipt', 'invoice'] } },
     { id: 'y7', cat: 'yoyaku',
       q: { ja: '貸切や団体で使える？', en: 'Can we book the whole place or come as a group?' },
@@ -130,7 +128,6 @@
     { id: 'y8', cat: 'yoyaku',
       q: { ja: 'ペットと泊まれる？', en: 'Can I bring my pet?' },
       a: { ja: '申し訳ございませんが、ペットを連れてのご宿泊はお受けしておりません。', en: 'Sorry, pets are not allowed.' },
-      chk: true,
       kw: { ja: ['ぺっと', '犬', 'いぬ', '猫', 'ねこ', '動物'], en: ['pet', 'dog', 'cat ', 'cats', 'animal'] } },
     { id: 'y9', cat: 'yoyaku',
       q: { ja: '問い合わせ先を知りたい', en: 'How can I contact you?' },
@@ -154,7 +151,6 @@
         ja: '20:00を過ぎる場合は、必ずお電話でご連絡ください（{tel}）。ご連絡がないまま20:00を過ぎると、ご予約が取り消しになる場合があります。\n21:00を過ぎるチェックインは、レイトチェックイン代として1名様1,000円を頂戴します。22:00以降のチェックインはお受けしておりません。',
         en: 'If you expect to arrive after 20:00, please be sure to call us at 0980-79-9233 (from outside Japan: +81-980-79-9233). If you arrive after 20:00 without contacting us, your booking may be cancelled.\nCheck-in after 21:00 costs a late check-in fee of 1,000 yen per person. We cannot accept check-in after 22:00.'
       },
-      chk: true,
       kw: { ja: ['夜遅', '着き', '着く', '遅れ', '遅く', '遅い', '遅刻', 'れいと', '21時', '22時', '最終', '間に合わ'], en: ['late', 'after 20', 'after 8', 'night', 'delay', 'arrive late'] } },
     { id: 'c3', cat: 'in', top: 1,
       q: { ja: '荷物は預けられる？', en: 'Can I leave my luggage?' },
@@ -288,10 +284,9 @@
     { id: 'o3', cat: 'osusume', top: 1,
       q: { ja: 'カフェやイベントのことを知りたい', en: 'Tell me about the cafe and events' },
       a: {
-        ja: '共用リビング（コモンスペース）がカフェを兼ねています。\n【要確認：カフェの営業時間（宿泊約款では8:00〜18:00）・宿泊者以外の利用可否・朝食の有無】\nONEでは定期的にイベントを開いています。予定は[イベントのページ](https://onemiyakojima.jp/event)や[Instagram]({insta})をご覧ください。',
-        en: 'Our shared lounge also works as a cafe.\n[To be confirmed: cafe hours, whether non-guests can use it, and breakfast]\nWe hold events regularly. See our [events page (Japanese)](https://onemiyakojima.jp/event) or [Instagram]({insta}) for the schedule.'
+        ja: '現在、カフェの営業はお休みしています。宿泊されていない方のご利用も、お受けしておりません。\n朝食のご用意もございません。\nONEでは定期的にイベントを開いています。予定は[イベントのページ](https://onemiyakojima.jp/event)や[Instagram]({insta})をご覧ください。',
+        en: 'Our cafe is currently closed, and we are not accepting visitors who are not staying with us.\nBreakfast is not provided.\nWe hold events regularly. See our [events page (Japanese)](https://onemiyakojima.jp/event) or [Instagram]({insta}) for the schedule.'
       },
-      chk: true,
       kw: { ja: ['かふぇ', '営業時間', '朝食', '朝ごはん', 'もーにんぐ', 'こーひー', 'らんち', 'いべんと', 'らいぶ', 'わーくしょっぷ'], en: ['cafe', 'coffee', 'breakfast', 'lunch', 'event', 'live', 'workshop', 'open hours'] } },
     { id: 'o4', cat: 'osusume',
       q: { ja: '近くにビーチはある？', en: 'Is there a beach nearby?' },
