@@ -231,8 +231,8 @@
     { id: 'r6', cat: 'room',
       q: { ja: '洗濯はできる？', en: 'Can I do laundry?' },
       a: {
-        ja: '洗濯機・乾燥機をご用意しております（1回200円／300円）。消灯時間（夜11:00〜翌朝6:00）中のご利用はお控えください。',
-        en: 'We have washing machines and dryers (200 yen / 300 yen per use). Please do not use them during quiet hours (11 PM - 6 AM).'
+        ja: '洗濯機・乾燥機をご用意しております（洗濯機は1回200円、乾燥機は1回300円です）。消灯時間（夜11:00〜翌朝6:00）中のご利用はお控えください。',
+        en: 'We have washing machines (200 yen per use) and dryers (300 yen per use). Please do not use them during quiet hours (11 PM - 6 AM).'
       },
       kw: { ja: ['洗濯', 'せんたく', 'らんどりー', '乾燥'], en: ['laundry', 'wash', 'dryer', 'clothes'] } },
     { id: 'r7', cat: 'room',
