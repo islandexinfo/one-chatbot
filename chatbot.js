@@ -83,7 +83,7 @@
       q: { ja: '料金はいくら？', en: 'How much does it cost?' },
       a: {
         ja: '料金はシーズンによって異なります（税込）。\n・ドミトリー：1ベッド3,900円〜\n・個室：1名様ご利用5,900円〜／2名様ご利用7,800円〜\n※オフシーズンの料金です。2027年2月1日より料金を改定いたします。\n詳しくは[お部屋のページ](https://onemiyakojima.jp/room)を、最新の料金は[予約ページ]({book})をご確認ください。',
-        en: 'Prices vary by season (tax included).\n・Dormitory: from 3,900 yen per bed\n・Private room: from 5,900 yen for 1 person / from 7,800 yen for 2 people\n*These are off-season prices. Prices will change from February 1, 2027.\nFor details, see the [Rooms page (Japanese)](https://onemiyakojima.jp/room). For the latest prices, see the [booking page]({book}).'
+        en: 'Prices vary by season (tax included).\n・Dormitory: from 3,900 yen per bed\n・Private room: from 5,900 yen for 1 person / from 7,800 yen for 2 people\n*These are off-season prices. Prices will change for stays from February 1, 2027.\nFor details, see the [Rooms page (Japanese)](https://onemiyakojima.jp/room). For the latest prices, see the [booking page]({book}).'
       },
       kw: { ja: ['料金', '値段', 'いくら', '価格', '安い', '1泊', '一泊', '宿泊費'], en: ['price', 'cost', 'how much', 'rate', 'fee', 'cheap', 'per night', 'yen'] } },
     { id: 'y2', cat: 'yoyaku', top: 1,
@@ -97,11 +97,11 @@
       q: { ja: 'キャンセル料は？', en: 'What is the cancellation policy?' },
       a: {
         ja: 'キャンセル料は以下のとおりです（税込宿泊料金に対して）。\n・ご宿泊日の前日以降：20%\n・ご宿泊日の当日：100%\nご予定が変わった際は、お早めにご連絡いただけますと幸いです。',
-        en: 'Cancellation fees (based on the room charge including tax):\n・From the day before your stay: 20%\n・On the day of your stay: 100%'
+        en: 'Cancellation fees (based on the room charge including tax):\n・The day before your stay: 20%\n・On the day of your stay: 100%\nIf your plans change, we would appreciate it if you could let us know as early as possible.'
       },
       kw: { ja: ['きゃんせる', '取り消し', '取消', '変更', '日程変更'], en: ['cancel', 'refund', 'change date', 'change my'] } },
     { id: 'y4', cat: 'yoyaku', top: 1,
-      q: { ja: '子ども連れ・家族で泊まれる？', en: 'Can I stay with children or family?' },
+      q: { ja: '子ども連れ・家族で泊まれる？', en: 'Can I stay with my children or family?' },
       a: {
         ja: 'お子様連れのご宿泊も歓迎しております。\n・0〜2歳のお子様は無料でご宿泊いただけます。\n・未就学のお子様はドミトリーにはご宿泊いただけないため、個室「ADAN（アダン）」をご案内しております。\n・ADANは、大人2名様とお子様2名様の最大4名様までご宿泊いただけます。お布団が必要な場合は、1枚に限り2,000円で追加いただけます。\nご家族でのご旅行には、姉妹店の一棟貸しの宿もおすすめです。\n・[ヴィラニューアサヒ](https://onemiyakojima.jp/new-asahi)：遊具やキッズチェアなど、お子様連れにやさしい設備がございます（最大5名様）\n・[Villa Sanahama](https://villa-sanahama.com/)：伊良部島の大型の貸別荘です（最大20名様）\nお気軽にご相談ください。',
         en: 'Children are very welcome.\n・Children aged 0-2 stay free.\n・Preschool children cannot stay in the dormitories, so we recommend our private room "ADAN".\n・ADAN fits up to 2 adults and 2 children (4 people max). If you need a futon, one extra futon can be added for 2,000 yen.\nFor family trips, we also recommend our sister properties, which you can rent as a whole house:\n・[Villa New Asahi (Japanese)](https://onemiyakojima.jp/new-asahi): with play equipment, children\'s chairs and other family-friendly facilities (up to 5 people)\n・[Villa Sanahama](https://villa-sanahama.com/): a large holiday house on Irabu Island (up to 20 people)\nPlease feel free to ask us.'
@@ -116,7 +116,7 @@
       kw: { ja: ['支払', '払い', 'かーど', 'くれじっと', '現金', 'ぺいぺい', 'paypay', '電子まねー', '決済', '前払い'], en: ['pay', 'card', 'credit', 'cash', 'visa', 'master', 'amex', 'paypay'] } },
     { id: 'y6', cat: 'yoyaku',
       q: { ja: '領収書はもらえる？', en: 'Can I get a receipt?' },
-      a: { ja: 'はい、インボイス制度に対応した領収書を発行いたします。お気軽にスタッフへお申し付けください。', en: 'Yes, we can issue a receipt. It meets the requirements of Japan\'s invoice system (qualified invoice).' },
+      a: { ja: 'はい、インボイス制度に対応した領収書を発行いたします。お気軽にスタッフへお申し付けください。', en: 'Yes, we can issue a receipt. It meets the requirements of Japan\'s qualified invoice system. Please feel free to ask our staff.' },
       kw: { ja: ['領収書', 'りょうしゅう', 'いんぼいす', 'れしーと', '経費', '宛名'], en: ['receipt', 'invoice'] } },
     { id: 'y7', cat: 'yoyaku',
       q: { ja: '貸切や団体で使える？', en: 'Can we book the whole place or come as a group?' },
@@ -127,7 +127,7 @@
       kw: { ja: ['貸切', '貸し切り', 'ばーべきゅー', 'bbq', '屋上', 'ぱーてぃー', '団体', '宴会', '合宿'], en: ['group', 'private rental', 'whole', 'bbq', 'barbecue', 'rooftop', 'party'] } },
     { id: 'y8', cat: 'yoyaku',
       q: { ja: 'ペットと泊まれる？', en: 'Can I bring my pet?' },
-      a: { ja: '申し訳ございません。ペットを連れてのご宿泊はお受けしておりません。', en: 'Sorry, pets are not allowed.' },
+      a: { ja: '申し訳ございません。ペットを連れてのご宿泊はお受けしておりません。', en: 'We are sorry, but pets are not allowed.' },
       kw: { ja: ['ぺっと', '犬', 'いぬ', '猫', 'ねこ', '動物'], en: ['pet', 'dog', 'cat ', 'cats', 'animal'] } },
     { id: 'y9', cat: 'yoyaku',
       q: { ja: '問い合わせ先を知りたい', en: 'How can I contact you?' },
@@ -181,7 +181,7 @@
       },
       kw: { ja: ['必要なもの', '持ち物', '身分証', 'ぱすぽーと', '旅券', '記入', '名簿'], en: ['passport', 'id', 'need', 'bring', 'register', 'document'] } },
     { id: 'c6', cat: 'in',
-      q: { ja: '鍵や貴重品の管理は？', en: 'How about keys and valuables?' },
+      q: { ja: '鍵や貴重品の管理は？', en: 'What about keys and valuables?' },
       a: {
         ja: '各お部屋には電子キーロックが付いております。無料のロッカーもございますので、貴重品はお客様ご自身での管理をお願いいたします。',
         en: 'Each room has an electronic lock. Free lockers are available. Please look after your own valuables.'
@@ -208,17 +208,17 @@
       },
       kw: { ja: ['女性', '女子', '女の子', 'げっと', '月桃', 'ひとり旅', '一人旅', '安心', '防犯'], en: ['female', 'women', 'woman', 'girl', 'ladies', 'getto', 'solo', 'safe'] } },
     { id: 'r3', cat: 'room', top: 1,
-      q: { ja: 'シャワー・タオル・ドライヤーは？', en: 'Showers, towels and hair dryers?' },
+      q: { ja: 'シャワー・タオル・ドライヤーは？', en: 'What about showers, towels and hair dryers?' },
       a: {
         ja: '共用のシャワーブースが2つ、トイレが4つございます。\nシャンプー・コンディショナー・ボディソープ、ドライヤー、ヘアアイロンは無料でご利用いただけます。\nレンタルミニバスタオルは1枚目は無料、2枚目からは1枚200円で承っております。歯ブラシは100円でご用意しております。',
-        en: 'There are 2 shared shower booths and 4 toilets.\nShampoo, conditioner, body soap, hair dryers and a hair straightener are free to use.\nYour first small bath towel is free; additional towels are 200 yen each. Toothbrushes are 100 yen.'
+        en: 'There are 2 shared shower booths and 4 toilets.\nShampoo, conditioner, body soap, hair dryers and a hair straightener are free to use.\nRental small bath towels: the first one is free, and additional ones are 200 yen each. Toothbrushes are 100 yen.'
       },
       kw: { ja: ['しゃわー', '風呂', 'ふろ', '湯船', '温泉', '入浴', 'といれ', 'たおる', 'しゃんぷー', 'ぼでぃそーぷ', '石鹸', 'あめにてぃ', '歯ぶらし', 'はぶらし', 'どらいやー', 'へああいろん'], en: ['shower', 'bath', 'toilet', 'towel', 'shampoo', 'soap', 'amenit', 'toothbrush', 'dryer', 'hair'] } },
     { id: 'r4', cat: 'room', top: 1,
       q: { ja: 'Wi-Fiや仕事ができる場所は？', en: 'Is there Wi-Fi or a place to work?' },
       a: {
         ja: '全室でWi-Fiをご利用いただけます（下り100〜150Mbps程度）。\n宮古島最大級のコワーキングスペースを併設しており、個室ブース・ワークスペースともに、ご宿泊の方は無料でご利用いただけます。オンライン会議に便利な防音室もございます。',
-        en: 'Wi-Fi is available in all rooms (about 100-150 Mbps download).\nWe have one of the largest coworking spaces in Miyakojima. Private booths and the workspace are free for guests. There is also a soundproof room for online meetings.'
+        en: 'Wi-Fi is available in all rooms (about 100-150 Mbps download).\nWe have one of the largest coworking spaces on Miyakojima. Private booths and the workspace are free for guests. There is also a soundproof room for online meetings.'
       },
       kw: { ja: ['wifi', 'わいふぁい', 'ねっと', '電波', 'ぱすわーど', '速度', '仕事', 'わーけーしょん', 'こわーきんぐ', 'てれわーく', 'りもーと', '会議', 'てれかん', 'ぱそこん', 'ぶーす', '作業', '防音'], en: ['wifi', 'wi-fi', 'internet', 'password', 'work', 'cowork', 'remote', 'meeting', 'laptop', 'desk'] } },
     { id: 'r5', cat: 'room',
@@ -239,14 +239,14 @@
       q: { ja: 'エレベーターはある？', en: 'Is there an elevator?' },
       a: {
         ja: '当館は階段で3階まで上がった先にあり、エレベーターはございません。お足の不自由な方や高い所が苦手な方には、ご不便をおかけするかと存じます。\nお荷物をご自身で運ぶのが難しいときや、お子様連れで大変なときは、お気軽にスタッフへお声がけいただくか、お電話（{tel}）ください。',
-        en: 'The guesthouse is up two flights of stairs on the 3rd floor, and there is no elevator. We are sorry for the inconvenience to guests who have difficulty walking or are uncomfortable with heights.\nIf you cannot carry your luggage up, or if traveling with children is difficult, please ask our staff or call us at 0980-79-9233 (from outside Japan: +81-980-79-9233).'
+        en: 'The guesthouse is on the 3rd floor, up two flights of stairs, and there is no elevator. We are sorry for the inconvenience to guests who have difficulty walking or are uncomfortable with heights.\nIf you cannot carry your luggage up, or if climbing the stairs with children is difficult, please ask our staff or call us at 0980-79-9233 (from outside Japan: +81-980-79-9233).'
       },
       kw: { ja: ['えれべーたー', '階段', '3階', '三階', '車いす', '車椅子', 'ばりあふりー', '重い'], en: ['elevator', 'lift', 'stairs', 'floor', 'wheelchair', 'accessib'] } },
     { id: 'r8', cat: 'room',
       q: { ja: 'レンタルや売店はある？', en: 'Do you rent or sell anything?' },
       a: {
         ja: 'レンタルミニバスタオル（1枚目無料、2枚目から1枚200円）・シュノーケルセット・ヨガマットなどの貸し出しを行っております。\nソフトドリンク・お酒・軽食・オリジナルTシャツなどの販売もございます。\n料金の目安：飲み物100円〜、マリングッズ500円〜',
-        en: 'We rent small bath towels (first one free, 200 yen each after that), snorkel sets, yoga mats and more.\nWe also sell soft drinks, alcohol, snacks and original T-shirts.\nPrices start from 100 yen for drinks and 500 yen for marine goods.'
+        en: 'We rent small bath towels (the first one is free, then 200 yen each), snorkel sets, yoga mats and more.\nWe also sell soft drinks, alcohol, snacks and original T-shirts.\nPrices start from 100 yen for drinks and 500 yen for marine goods.'
       },
       kw: { ja: ['れんたる', '貸し出し', '貸出', '借り', '売店', '購入', '買え', 'しゅのーける', 'よがまっと', 'お酒', '飲み物', 'tしゃつ', 'まりん'], en: ['rent', 'borrow', 'snorkel', 'yoga', 'shop', 'buy', 'sell', 'drink', 'beer', 't-shirt', 'souvenir'] } },
 
