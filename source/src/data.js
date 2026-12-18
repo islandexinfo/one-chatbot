@@ -171,8 +171,8 @@
     { id: 'r1', cat: 'room', top: 1,
       q: { ja: 'どんなお部屋がある？', en: 'What types of rooms are there?' },
       a: {
-        ja: 'お部屋は3タイプございます（全体で19名様までご宿泊いただけます）。\n・男女共用ドミトリー「GAJUMARU（ガジュマル）」：定員11名\n・女性専用ドミトリー「GETTO（月桃）」：定員6名\n・和室の個室「ADAN（アダン）」：ダブルベッド・定員2名\nすべてのお部屋に電子キーロックが付いております。',
-        en: 'We have 3 room types (19 guests in total).\n・Mixed dormitory "GAJUMARU": 11 beds\n・Female-only dormitory "GETTO": 6 beds\n・Japanese-style private room "ADAN": double bed, 2 guests\nAll rooms have electronic locks.'
+        ja: 'お部屋は3タイプございます（全体で19名様までご宿泊いただけます）。\n・男女共用ドミトリー「GAJUMARU（ガジュマル）」：定員11名\n・女性専用ドミトリー「GETTO（月桃）」：定員6名\n・和室の個室「ADAN（アダン）」：セミダブルベッド・定員2名\nすべてのお部屋に電子キーロックが付いております。',
+        en: 'We have 3 room types (19 guests in total).\n・Mixed dormitory "GAJUMARU": 11 beds\n・Female-only dormitory "GETTO": 6 beds\n・Japanese-style private room "ADAN": semi-double bed, 2 guests\nAll rooms have electronic locks.'
       },
       kw: { ja: ['部屋', 'へや', '個室', 'どみとりー', '相部屋', 'べっど', '種類', 'たいぷ', '定員', '何人', 'がじゅまる', 'あだん', '和室'], en: ['room', 'dorm', 'private', 'bed', 'type', 'gajumaru', 'adan', 'japanese style'] } },
     { id: 'r2', cat: 'room', top: 1,
