@@ -10,6 +10,9 @@
 
   /* ===== 設定（色はONE公式サイトに合わせています） ===== */
   var CONF = {
+    siteId: 'ONE',
+    /* 利用ログの送り先（GASのウェブアプリURL）。空のときは記録しません */
+    logUrl: 'https://script.google.com/macros/s/AKfycbyReR84vpFOr4DZMwuDFTW3VkSn01AjQ82pospvE0OrG1ScCpS9VC13BFqxetGWhtvayQ/exec',
     avatar: 'data:image/webp;base64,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',
     tel: '0980-79-9233',
     site: 'https://onemiyakojima.jp/',
@@ -37,7 +40,7 @@
   var UI = {
     ja: {
       title: 'ONE宮古島', sub: 'チャット相談｜ちはる', staff: 'スタッフ', name: 'ちはる',
-      launcher: 'チャットで相談', placeholder: '質問を入力（例：駐車場）', send: '送信', close: '閉じる',
+      logNote: 'いただいたご質問は、回答をよりよくするために記録しております。お名前やお電話番号などは入力しないようお願いいたします。', launcher: 'チャットで相談', placeholder: '質問を入力（例：駐車場）', send: '送信', close: '閉じる',
       lang: '言語', home: '最初に戻る',
       welcome: 'ようこそ', chooseLang: 'ご利用の言語を選んでください', soon: '準備中',
       greet: 'こんにちは。ゲストハウス&カフェONE宮古島スタッフのちはるです。\nお知りになりたいことをボタンからお選びいただくか、下の欄にご質問をご入力ください。',
@@ -53,7 +56,7 @@
     },
     en: {
       title: 'ONE Miyakojima', sub: 'Chat | Staff Chiharu', staff: 'Staff', name: 'Chiharu',
-      launcher: 'Chat with us', placeholder: 'Type a question (e.g. parking)', send: 'Send', close: 'Close',
+      logNote: 'Questions are recorded to help us improve our answers. Please do not enter your name, phone number or other personal details.', launcher: 'Chat with us', placeholder: 'Type a question (e.g. parking)', send: 'Send', close: 'Close',
       lang: 'Language', home: 'Start over',
       welcome: 'Welcome', chooseLang: 'Please choose your language', soon: 'Coming soon',
       greet: 'Hi! I\'m Chiharu, a staff member at Guesthouse & Cafe ONE Miyakojima.\nPlease choose a topic below or type your question.',
@@ -443,6 +446,7 @@
     '@keyframes dot{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}' +
     '@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}' +
     '.ft{display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid #efe3d2}' +
+    '.nt{margin:0;padding:0 12px 9px;background:#fff;font-size:11px;line-height:1.5;color:#7d8a91}.nt:empty{display:none}.tab .nt{font-size:13px;padding:0 max(24px,calc((100% - 860px)/2)) 12px}' +
     '.in{flex:1;border:1.5px solid #ddd0bf;border-radius:8px;padding:10px 12px;font-size:16px;outline:none;min-width:0;color:' + CONF.ink + '}' +
     '.in:focus{border-color:' + T + '}' +
     '.send{border:0;background:' + T + ';color:#fff;border-radius:64px;padding:0 18px;font-size:14px;font-weight:700;cursor:pointer;min-height:44px}' +
@@ -492,7 +496,7 @@
     (TAB ? '<button class="ib hbtn" type="button"></button>' : '<button class="x" type="button">×</button>') +
     '</div>' +
     '<div class="body"><div class="log" aria-live="polite"></div>' +
-    '<form class="ft"><input class="in" type="text"><button class="send" type="submit"></button></form>' +
+    '<form class="ft"><input class="in" type="text"><button class="send" type="submit"></button></form><p class="nt"></p>' +
     '<div class="lang">' + (TAB ? '' : '<button class="lx" type="button">×</button>') + avHtml() +
     '<h2 class="lh"></h2><p class="lp"></p><div class="lgrid"></div></div></div>' +
     '</div></div>';
@@ -520,6 +524,7 @@
     $('.lbtn').setAttribute('aria-label', U('lang') + ': ' + (cur ? cur.label : ''));
     if (TAB) $('.hbtn').textContent = U('home'); else $('.x').setAttribute('aria-label', U('close'));
     inp.placeholder = U('placeholder');
+    $('.nt').textContent = U('logNote') || '';
     inp.setAttribute('aria-label', U('placeholder'));
     $('.send').textContent = U('send');
     var ready = LANGS.filter(function (l) { return l.ready; });
@@ -544,6 +549,7 @@
   }
 
   function setLang(id) {
+    track('lang', id);
     L = id;
     if (!TAB) { try { localStorage.setItem('oneChatLang', id); } catch (e) {} }
     applyText();
@@ -657,8 +663,43 @@
     scroll();
   }
 
-  function track(type, data) {
-    /* 第3段階でここからスプレッドシート（GAS）へ記録する予定。今は何も送りません。 */
+  /* ===== 利用ログ（Googleスプレッドシートへ記録） =====
+     CONF.logUrl が空のときは何も送りません。
+     電話番号・メールアドレス・長い数字は送る前に「＊＊＊」に置き換えます。 */
+  var LOG_MAX = 80, logCount = 0;
+  var SID = (function () {
+    var s = '';
+    try { s = sessionStorage.getItem('scSid') || ''; } catch (e) {}
+    if (!s) {
+      s = Date.now().toString(36).slice(-5) + Math.random().toString(36).slice(2, 7);
+      try { sessionStorage.setItem('scSid', s); } catch (e) {}
+    }
+    return s;
+  })();
+  function mask(s) {
+    return String(s == null ? '' : s)
+      .replace(/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/g, '＊＊＊')
+      .replace(/[0-9０-９][0-9０-９\-－ー‐ 　()（）]{8,}[0-9０-９]/g, '＊＊＊')
+      .replace(/[0-9０-９]{7,}/g, '＊＊＊')
+      .slice(0, 200);
+  }
+  function qLabel(id) {
+    var x = QA.filter(function (o) { return o.id === id; })[0];
+    return x ? id + '｜' + (x.q.ja || x.q.en) : id;
+  }
+  function track(type, data, result) {
+    if (!CONF.logUrl || logCount >= LOG_MAX) return;
+    logCount++;
+    var demo = /github\.io$|localhost|127\.0\.0\.1/.test(location.hostname);
+    var p = {
+      site: CONF.siteId || '', place: demo ? 'テスト' : (TAB ? 'タブレット' : 'Webサイト'),
+      lang: L, sid: SID, type: type, data: mask(data), result: mask(result || ''),
+      page: location.hostname + location.pathname
+    };
+    try {
+      fetch(CONF.logUrl, { method: 'POST', mode: 'no-cors', keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(p) }).catch(function () {});
+    } catch (e) {}
   }
 
   function q(x) { return x.q[L] || x.q.en; }
@@ -674,7 +715,7 @@
   }
 
   function showCat(id) {
-    track('cat', id);
+    track('cat', id, U('cats')[id]);
     say(U('pick'));
     var inCat = QA.filter(function (x) { return x.cat === id; });
     var list = inCat.filter(function (x) { return x.top; }).map(qChip);
@@ -692,12 +733,12 @@
 
   function answer(x, silent) {
     if (!silent) say(q(x), 'me');
-    track('answer', x.id);
+    track(silent ? 'auto' : 'answer', qLabel(x.id));
     say(a(x));
     say(U('solved'));
     chips([
-      { label: U('yes'), go: function () { say(U('yes'), 'me'); track('yes', x.id); say(U('thanks')); menu(); } },
-      { label: U('no'), sub: true, go: function () { say(U('no'), 'me'); track('no', x.id); contact(); } }
+      { label: U('yes'), go: function () { say(U('yes'), 'me'); track('yes', qLabel(x.id)); say(U('thanks')); menu(); } },
+      { label: U('no'), sub: true, go: function () { say(U('no'), 'me'); track('no', qLabel(x.id)); contact(); } }
     ]);
   }
 
@@ -718,16 +759,17 @@
     if (!r.length) {
       LANGS.forEach(function (l) { if (!r.length && l.ready && l.id !== L) r = search(text, l.id); });
     }
-    track('free', text);
     if (r.length && (r.length === 1 || r[0].s >= r[1].s * 1.5) && r[0].s >= 6) {
+      track('free', text, '回答：' + qLabel(r[0].x.id));
       answer(r[0].x, true);
     } else if (r.length) {
+      track('free', text, '候補：' + r.map(function (o) { return o.x.id; }).join(', '));
       say(U('maybe'));
       var list = r.map(function (o) { return qChip(o.x); });
-      list.push({ label: U('none'), sub: true, go: function () { say(U('none'), 'me'); track('nohit', text); contact(); } });
+      list.push({ label: U('none'), sub: true, go: function () { say(U('none'), 'me'); track('nohit', text, '候補に該当なし'); contact(); } });
       chips(list);
     } else {
-      track('nohit', text);
+      track('free', text, '答えられなかった');
       say(U('nohit'));
       chips([{ label: U('askStaff'), sub: true, go: function () { say(U('askStaff'), 'me'); contact(); } }]);
       menu();
@@ -737,7 +779,7 @@
   function toggle(open) {
     win.classList.toggle('open', open);
     if (btn) btn.classList.toggle('hide', open);
-    if (open && !started) { started = true; home(); }
+    if (open && !started) { started = true; track('open', ''); home(); }
     if (open && !TAB) setTimeout(function () { inp.focus(); }, 50);
     if (!open && btn) btn.focus();
   }
