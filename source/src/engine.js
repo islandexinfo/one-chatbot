@@ -124,6 +124,7 @@
     '@keyframes dot{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}' +
     '@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}' +
     '.ft{display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid #efe3d2}' +
+    '.nt{margin:0;padding:0 12px 9px;background:#fff;font-size:11px;line-height:1.5;color:#7d8a91}.nt:empty{display:none}.tab .nt{font-size:13px;padding:0 max(24px,calc((100% - 860px)/2)) 12px}' +
     '.in{flex:1;border:1.5px solid #ddd0bf;border-radius:8px;padding:10px 12px;font-size:16px;outline:none;min-width:0;color:' + CONF.ink + '}' +
     '.in:focus{border-color:' + T + '}' +
     '.send{border:0;background:' + T + ';color:#fff;border-radius:64px;padding:0 18px;font-size:14px;font-weight:700;cursor:pointer;min-height:44px}' +
@@ -173,7 +174,7 @@
     (TAB ? '<button class="ib hbtn" type="button"></button>' : '<button class="x" type="button">×</button>') +
     '</div>' +
     '<div class="body"><div class="log" aria-live="polite"></div>' +
-    '<form class="ft"><input class="in" type="text"><button class="send" type="submit"></button></form>' +
+    '<form class="ft"><input class="in" type="text"><button class="send" type="submit"></button></form><p class="nt"></p>' +
     '<div class="lang">' + (TAB ? '' : '<button class="lx" type="button">×</button>') + avHtml() +
     '<h2 class="lh"></h2><p class="lp"></p><div class="lgrid"></div></div></div>' +
     '</div></div>';
@@ -201,6 +202,7 @@
     $('.lbtn').setAttribute('aria-label', U('lang') + ': ' + (cur ? cur.label : ''));
     if (TAB) $('.hbtn').textContent = U('home'); else $('.x').setAttribute('aria-label', U('close'));
     inp.placeholder = U('placeholder');
+    $('.nt').textContent = U('logNote') || '';
     inp.setAttribute('aria-label', U('placeholder'));
     $('.send').textContent = U('send');
     var ready = LANGS.filter(function (l) { return l.ready; });
@@ -225,6 +227,7 @@
   }
 
   function setLang(id) {
+    track('lang', id);
     L = id;
     if (!TAB) { try { localStorage.setItem('oneChatLang', id); } catch (e) {} }
     applyText();
@@ -338,8 +341,43 @@
     scroll();
   }
 
-  function track(type, data) {
-    /* 第3段階でここからスプレッドシート（GAS）へ記録する予定。今は何も送りません。 */
+  /* ===== 利用ログ（Googleスプレッドシートへ記録） =====
+     CONF.logUrl が空のときは何も送りません。
+     電話番号・メールアドレス・長い数字は送る前に「＊＊＊」に置き換えます。 */
+  var LOG_MAX = 80, logCount = 0;
+  var SID = (function () {
+    var s = '';
+    try { s = sessionStorage.getItem('scSid') || ''; } catch (e) {}
+    if (!s) {
+      s = Date.now().toString(36).slice(-5) + Math.random().toString(36).slice(2, 7);
+      try { sessionStorage.setItem('scSid', s); } catch (e) {}
+    }
+    return s;
+  })();
+  function mask(s) {
+    return String(s == null ? '' : s)
+      .replace(/[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/g, '＊＊＊')
+      .replace(/[0-9０-９][0-9０-９\-－ー‐ 　()（）]{8,}[0-9０-９]/g, '＊＊＊')
+      .replace(/[0-9０-９]{7,}/g, '＊＊＊')
+      .slice(0, 200);
+  }
+  function qLabel(id) {
+    var x = QA.filter(function (o) { return o.id === id; })[0];
+    return x ? id + '｜' + (x.q.ja || x.q.en) : id;
+  }
+  function track(type, data, result) {
+    if (!CONF.logUrl || logCount >= LOG_MAX) return;
+    logCount++;
+    var demo = /github\.io$|localhost|127\.0\.0\.1/.test(location.hostname);
+    var p = {
+      site: CONF.siteId || '', place: demo ? 'テスト' : (TAB ? 'タブレット' : 'Webサイト'),
+      lang: L, sid: SID, type: type, data: mask(data), result: mask(result || ''),
+      page: location.hostname + location.pathname
+    };
+    try {
+      fetch(CONF.logUrl, { method: 'POST', mode: 'no-cors', keepalive: true,
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(p) }).catch(function () {});
+    } catch (e) {}
   }
 
   function q(x) { return x.q[L] || x.q.en; }
@@ -355,7 +393,7 @@
   }
 
   function showCat(id) {
-    track('cat', id);
+    track('cat', id, U('cats')[id]);
     say(U('pick'));
     var inCat = QA.filter(function (x) { return x.cat === id; });
     var list = inCat.filter(function (x) { return x.top; }).map(qChip);
@@ -373,12 +411,12 @@
 
   function answer(x, silent) {
     if (!silent) say(q(x), 'me');
-    track('answer', x.id);
+    track(silent ? 'auto' : 'answer', qLabel(x.id));
     say(a(x));
     say(U('solved'));
     chips([
-      { label: U('yes'), go: function () { say(U('yes'), 'me'); track('yes', x.id); say(U('thanks')); menu(); } },
-      { label: U('no'), sub: true, go: function () { say(U('no'), 'me'); track('no', x.id); contact(); } }
+      { label: U('yes'), go: function () { say(U('yes'), 'me'); track('yes', qLabel(x.id)); say(U('thanks')); menu(); } },
+      { label: U('no'), sub: true, go: function () { say(U('no'), 'me'); track('no', qLabel(x.id)); contact(); } }
     ]);
   }
 
@@ -399,16 +437,17 @@
     if (!r.length) {
       LANGS.forEach(function (l) { if (!r.length && l.ready && l.id !== L) r = search(text, l.id); });
     }
-    track('free', text);
     if (r.length && (r.length === 1 || r[0].s >= r[1].s * 1.5) && r[0].s >= 6) {
+      track('free', text, '回答：' + qLabel(r[0].x.id));
       answer(r[0].x, true);
     } else if (r.length) {
+      track('free', text, '候補：' + r.map(function (o) { return o.x.id; }).join(', '));
       say(U('maybe'));
       var list = r.map(function (o) { return qChip(o.x); });
-      list.push({ label: U('none'), sub: true, go: function () { say(U('none'), 'me'); track('nohit', text); contact(); } });
+      list.push({ label: U('none'), sub: true, go: function () { say(U('none'), 'me'); track('nohit', text, '候補に該当なし'); contact(); } });
       chips(list);
     } else {
-      track('nohit', text);
+      track('free', text, '答えられなかった');
       say(U('nohit'));
       chips([{ label: U('askStaff'), sub: true, go: function () { say(U('askStaff'), 'me'); contact(); } }]);
       menu();
@@ -418,7 +457,7 @@
   function toggle(open) {
     win.classList.toggle('open', open);
     if (btn) btn.classList.toggle('hide', open);
-    if (open && !started) { started = true; home(); }
+    if (open && !started) { started = true; track('open', ''); home(); }
     if (open && !TAB) setTimeout(function () { inp.focus(); }, 50);
     if (!open && btn) btn.focus();
   }

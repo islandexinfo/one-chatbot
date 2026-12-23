@@ -12,7 +12,7 @@
   var UI = {
     ja: {
       title: 'ONE宮古島', sub: 'チャット相談｜ちはる', staff: 'スタッフ', name: 'ちはる',
-      launcher: 'チャットで相談', placeholder: '質問を入力（例：駐車場）', send: '送信', close: '閉じる',
+      logNote: 'いただいたご質問は、回答をよりよくするために記録しております。お名前やお電話番号などは入力しないようお願いいたします。', launcher: 'チャットで相談', placeholder: '質問を入力（例：駐車場）', send: '送信', close: '閉じる',
       lang: '言語', home: '最初に戻る',
       welcome: 'ようこそ', chooseLang: 'ご利用の言語を選んでください', soon: '準備中',
       greet: 'こんにちは。ゲストハウス&カフェONE宮古島スタッフのちはるです。\nお知りになりたいことをボタンからお選びいただくか、下の欄にご質問をご入力ください。',
@@ -28,7 +28,7 @@
     },
     en: {
       title: 'ONE Miyakojima', sub: 'Chat | Staff Chiharu', staff: 'Staff', name: 'Chiharu',
-      launcher: 'Chat with us', placeholder: 'Type a question (e.g. parking)', send: 'Send', close: 'Close',
+      logNote: 'Questions are recorded to help us improve our answers. Please do not enter your name, phone number or other personal details.', launcher: 'Chat with us', placeholder: 'Type a question (e.g. parking)', send: 'Send', close: 'Close',
       lang: 'Language', home: 'Start over',
       welcome: 'Welcome', chooseLang: 'Please choose your language', soon: 'Coming soon',
       greet: 'Hi! I\'m Chiharu, a staff member at Guesthouse & Cafe ONE Miyakojima.\nPlease choose a topic below or type your question.',

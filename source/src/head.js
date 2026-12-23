@@ -10,6 +10,9 @@
 
   /* ===== 設定（色はONE公式サイトに合わせています） ===== */
   var CONF = {
+    siteId: 'ONE',
+    /* 利用ログの送り先（GASのウェブアプリURL）。空のときは記録しません */
+    logUrl: 'https://script.google.com/macros/s/AKfycbyReR84vpFOr4DZMwuDFTW3VkSn01AjQ82pospvE0OrG1ScCpS9VC13BFqxetGWhtvayQ/exec',
     avatar: '__AVATAR__',
     tel: '0980-79-9233',
     site: 'https://onemiyakojima.jp/',
