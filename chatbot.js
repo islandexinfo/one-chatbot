@@ -40,7 +40,7 @@
   var UI = {
     ja: {
       title: 'ONE宮古島', sub: 'チャット相談｜ちはる', staff: 'スタッフ', name: 'ちはる',
-      logNote: 'いただいたご質問は、回答をよりよくするために記録しております。お名前やお電話番号などは入力しないようお願いいたします。', launcher: 'チャットで相談', placeholder: '質問を入力（例：駐車場）', send: '送信', close: '閉じる',
+      greetReply: 'こんにちは。ご質問を入力いただくか、下のボタンからお選びください。', thanksReply: 'どういたしまして。ほかにもお知りになりたいことがございましたら、お気軽にどうぞ。', logNote: 'いただいたご質問は、回答をよりよくするために記録しております。お名前やお電話番号などは入力しないようお願いいたします。', launcher: 'チャットで相談', placeholder: '質問を入力（例：駐車場）', send: '送信', close: '閉じる',
       lang: '言語', home: '最初に戻る',
       welcome: 'ようこそ', chooseLang: 'ご利用の言語を選んでください', soon: '準備中',
       greet: 'こんにちは。ゲストハウス&カフェONE宮古島スタッフのちはるです。\nお知りになりたいことをボタンからお選びいただくか、下の欄にご質問をご入力ください。',
@@ -56,7 +56,7 @@
     },
     en: {
       title: 'ONE Miyakojima', sub: 'Chat | Staff Chiharu', staff: 'Staff', name: 'Chiharu',
-      logNote: 'Questions are recorded to help us improve our answers. Please do not enter your name, phone number or other personal details.', launcher: 'Chat with us', placeholder: 'Type a question (e.g. parking)', send: 'Send', close: 'Close',
+      greetReply: 'Hello! Please type your question or choose a topic below.', thanksReply: 'You\'re welcome. If there is anything else you would like to know, please feel free to ask.', logNote: 'Questions are recorded to help us improve our answers. Please do not enter your name, phone number or other personal details.', launcher: 'Chat with us', placeholder: 'Type a question (e.g. parking)', send: 'Send', close: 'Close',
       lang: 'Language', home: 'Start over',
       welcome: 'Welcome', chooseLang: 'Please choose your language', soon: 'Coming soon',
       greet: 'Hi! I\'m Chiharu, a staff member at Guesthouse & Cafe ONE Miyakojima.\nPlease choose a topic below or type your question.',
@@ -88,7 +88,7 @@
         ja: '料金はシーズンによって異なります（税込）。\n・ドミトリー：1ベッド3,900円〜\n・個室：1名様ご利用5,900円〜／2名様ご利用7,800円〜\n※オフシーズンの料金です。2027年2月1日より料金を改定いたします。\n詳しくは[お部屋のページ](https://onemiyakojima.jp/room)を、最新の料金は[予約ページ]({book})をご確認ください。',
         en: 'Prices vary by season (tax included).\n・Dormitory: from 3,900 yen per bed\n・Private room: from 5,900 yen for 1 person / from 7,800 yen for 2 people\n*These are off-season prices. Prices will change for stays from February 1, 2027.\nFor details, see the [Rooms page (Japanese)](https://onemiyakojima.jp/room). For the latest prices, see the [booking page]({book}).'
       },
-      kw: { ja: ['料金', '値段', 'いくら', '価格', '安い', '1泊', '一泊', '宿泊費'], en: ['price', 'cost', 'how much', 'rate', 'fee', 'cheap', 'per night', 'yen'] } },
+      kw: { ja: ['料金', '値段', 'いくら', '価格', '安い', '1泊', '一泊', '宿泊費', '金額', '費用', '宿泊料', '代金'], en: ['price', 'cost', 'how much', 'rate', 'fee', 'cheap', 'per night', 'yen'] } },
     { id: 'y2', cat: 'yoyaku', top: 1,
       q: { ja: '予約・空室の確認をしたい', en: 'How do I book or check availability?' },
       a: {
@@ -168,7 +168,7 @@
         ja: 'チェックイン前のお荷物は、ゲストハウスONEが入っている建物（エビスビル）1階の荷物預かりロッカーでお預かりいたします。ご利用の際は、事前に[公式LINE]({line})またはお電話（{tel}）でご連絡ください。\nお荷物を宅配便で先にお送りいただく場合は、事前にご了承をいただいたものに限りお預かりし、チェックインの際にお渡しいたします。こちらも必ず事前にご連絡ください。',
         en: 'Before check-in, you can leave your luggage in the luggage lockers on the 1st floor of the building where Guesthouse ONE is located (Ebisu Building). Please contact us in advance via [LINE]({line}) or by phone (0980-79-9233, from outside Japan: +81-980-79-9233).\nIf you want to send your luggage ahead by courier, we can only hold it if we have agreed to this in advance. We will hand it to you at check-in. Please be sure to contact us first.'
       },
-      kw: { ja: ['荷物', '預か', '預け', 'あずけ', 'すーつけーす', 'きゃりー', '宅配', '送りたい', '郵送', 'ろっかー', 'えびすびる'], en: ['luggage', 'baggage', 'bag', 'suitcase', 'store', 'storage', 'leave my', 'courier', 'delivery', 'locker'] } },
+      kw: { ja: ['荷物', '預か', '預け', 'あずけ', '荷物を預け', '預けること', '預けたい', '預けられ', 'すーつけーす', 'きゃりー', '宅配', '送りたい', '郵送', 'ろっかー', 'えびすびる'], en: ['luggage', 'baggage', 'bag', 'suitcase', 'store', 'storage', 'leave my', 'courier', 'delivery', 'locker'] } },
     { id: 'c4', cat: 'in', top: 1,
       q: { ja: '館内のルールは？', en: 'What are the house rules?' },
       a: {
@@ -549,7 +549,7 @@
   }
 
   function setLang(id) {
-    track('lang', id);
+    track('lang', (LANGS.filter(function (l) { return l.id === id; })[0] || {}).label || id);
     L = id;
     if (!TAB) { try { localStorage.setItem('oneChatLang', id); } catch (e) {} }
     applyText();
@@ -715,7 +715,7 @@
   }
 
   function showCat(id) {
-    track('cat', id, U('cats')[id]);
+    track('cat', (UI.ja.cats && UI.ja.cats[id]) || id);
     say(U('pick'));
     var inCat = QA.filter(function (x) { return x.cat === id; });
     var list = inCat.filter(function (x) { return x.top; }).map(qChip);
@@ -733,7 +733,7 @@
 
   function answer(x, silent) {
     if (!silent) say(q(x), 'me');
-    track(silent ? 'auto' : 'answer', qLabel(x.id));
+    if (!silent) track('answer', qLabel(x.id));
     say(a(x));
     say(U('solved'));
     chips([
@@ -752,8 +752,39 @@
     menu();
   }
 
+  /* あいさつ・お礼だけの入力には、検索せずに返事をする */
+  var GREET_RE = /^(こんにちは|こんにちわ|こんばんは|こんばんわ|おはよう(ございます)?|はじめまして|よろしく(おねがいします|お願いします|おねがいいたします|お願いいたします)?|もしもし|はいさい|hello|hi|hey|hiya|goodmorning|goodafternoon|goodevening)$/;
+  var THANKS_RE = /^(ありがとう(ございます|ございました)?|ありがと|どうも(ありがとう(ございます|ございました)?)?|thanks?(alot|so much|somuch)?|thankyou(verymuch|somuch)?|thx|ty)$/;
+  function smallTalk(text) {
+    var t = normJa(text).replace(/[~〜♪☆★…]+/g, '').replace(/(さん|ちゃん|さま|様)$/, '');
+    if (GREET_RE.test(t)) return 'greet';
+    if (THANKS_RE.test(t)) return 'thanks';
+    return '';
+  }
+  /* 入力した言葉が、1つの回答のキーワードとまったく同じなら、その回答を返す */
+  function exactKw(text, lang) {
+    var en = lang === 'en';
+    var t = en ? normEn(text).trim() : normJa(text);
+    if (!t) return null;
+    var hit = index(lang).filter(function (o) { return o.kw.some(function (k) { return k.trim() === t; }); });
+    return hit.length === 1 ? hit[0].x : null;
+  }
+
   function ask(text) {
     say(text, 'me');
+    var st = smallTalk(text);
+    if (st) {
+      track('free', text, st === 'greet' ? 'あいさつ' : 'お礼');
+      say(U(st === 'greet' ? 'greetReply' : 'thanksReply'));
+      menu();
+      return;
+    }
+    var ex = exactKw(text, L);
+    if (ex) {
+      track('free', text, '回答：' + qLabel(ex.id));
+      answer(ex, true);
+      return;
+    }
     var r = search(text, L);
     /* 今の言語で見つからないときは、ほかの言語の言葉でも探す（英語画面で日本語を入力した場合など） */
     if (!r.length) {
