@@ -227,7 +227,7 @@
   }
 
   function setLang(id) {
-    track('lang', id);
+    track('lang', (LANGS.filter(function (l) { return l.id === id; })[0] || {}).label || id);
     L = id;
     if (!TAB) { try { localStorage.setItem('oneChatLang', id); } catch (e) {} }
     applyText();
@@ -393,7 +393,7 @@
   }
 
   function showCat(id) {
-    track('cat', id, U('cats')[id]);
+    track('cat', (UI.ja.cats && UI.ja.cats[id]) || id);
     say(U('pick'));
     var inCat = QA.filter(function (x) { return x.cat === id; });
     var list = inCat.filter(function (x) { return x.top; }).map(qChip);
@@ -411,7 +411,7 @@
 
   function answer(x, silent) {
     if (!silent) say(q(x), 'me');
-    track(silent ? 'auto' : 'answer', qLabel(x.id));
+    if (!silent) track('answer', qLabel(x.id));
     say(a(x));
     say(U('solved'));
     chips([
@@ -430,8 +430,39 @@
     menu();
   }
 
+  /* あいさつ・お礼だけの入力には、検索せずに返事をする */
+  var GREET_RE = /^(こんにちは|こんにちわ|こんばんは|こんばんわ|おはよう(ございます)?|はじめまして|よろしく(おねがいします|お願いします|おねがいいたします|お願いいたします)?|もしもし|はいさい|hello|hi|hey|hiya|goodmorning|goodafternoon|goodevening)$/;
+  var THANKS_RE = /^(ありがとう(ございます|ございました)?|ありがと|どうも(ありがとう(ございます|ございました)?)?|thanks?(alot|so much|somuch)?|thankyou(verymuch|somuch)?|thx|ty)$/;
+  function smallTalk(text) {
+    var t = normJa(text).replace(/[~〜♪☆★…]+/g, '').replace(/(さん|ちゃん|さま|様)$/, '');
+    if (GREET_RE.test(t)) return 'greet';
+    if (THANKS_RE.test(t)) return 'thanks';
+    return '';
+  }
+  /* 入力した言葉が、1つの回答のキーワードとまったく同じなら、その回答を返す */
+  function exactKw(text, lang) {
+    var en = lang === 'en';
+    var t = en ? normEn(text).trim() : normJa(text);
+    if (!t) return null;
+    var hit = index(lang).filter(function (o) { return o.kw.some(function (k) { return k.trim() === t; }); });
+    return hit.length === 1 ? hit[0].x : null;
+  }
+
   function ask(text) {
     say(text, 'me');
+    var st = smallTalk(text);
+    if (st) {
+      track('free', text, st === 'greet' ? 'あいさつ' : 'お礼');
+      say(U(st === 'greet' ? 'greetReply' : 'thanksReply'));
+      menu();
+      return;
+    }
+    var ex = exactKw(text, L);
+    if (ex) {
+      track('free', text, '回答：' + qLabel(ex.id));
+      answer(ex, true);
+      return;
+    }
     var r = search(text, L);
     /* 今の言語で見つからないときは、ほかの言語の言葉でも探す（英語画面で日本語を入力した場合など） */
     if (!r.length) {
