@@ -370,7 +370,7 @@
     logCount++;
     var demo = /github\.io$|localhost|127\.0\.0\.1/.test(location.hostname);
     var p = {
-      site: CONF.siteId || '', place: demo ? 'テスト' : (TAB ? 'タブレット' : 'Webサイト'),
+      site: CONF.siteId || '', place: TAB ? 'タブレット' : (demo ? 'テスト' : 'Webサイト'),   /* タブレット用の画面は、GitHubのページでも「タブレット」として記録する */
       lang: L, sid: SID, type: type, data: mask(data), result: mask(result || ''),
       page: location.hostname + location.pathname
     };
